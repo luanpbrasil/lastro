@@ -32,7 +32,7 @@ A neutral restatement of the claim that attributes it to its author.
 A short title naming the claim on a card.
 
 **Knowledge graph**:
-A curated map of schools of thought, thinkers, institutions, and historical episodes, with relationships and readings.
+A curated map of schools of thought, thinkers, institutions, and historical episodes, with relationships and readings. Written in Portuguese (it is also the model's prompt); the newer app shows its names, summaries and notes in the card's language (Portuguese, English or Spanish).
 _Avoid_: Complete map of political opinion.
 
 **Stance**:
