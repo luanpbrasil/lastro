@@ -41,7 +41,10 @@ change-specific validation evidence belong in GitHub.
   no video timestamps or seek controls. Interface labels use the existing English
   and Brazilian Portuguese selection. Cards (headline, paraphrase, context,
   counterpoint) are written in the post's language, like video cards in the
-  video's language.
+  video's language. The knowledge graph's names, summaries and notes in a card
+  follow the card's language too ([`kg-text.ts`](../../../shared/kg-text.ts)):
+  an English or Spanish post gets no Portuguese around the model's text. Quotes
+  stay verbatim.
 - Close, the Lastro trigger, or Escape from within the panel/trigger dismisses
   the panel. Interaction elsewhere leaves it open. Scroll and resize reposition
   it. Edits, moved/removed/recycled sources, and repeated injection clear stale

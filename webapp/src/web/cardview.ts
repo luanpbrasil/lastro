@@ -1,13 +1,16 @@
 import { INDICATOR_DEFS } from "../../../shared/indicators";
+import { edgeNote, nodeName, nodeSummary, type KgLang } from "../../../shared/kg-text";
 import type { Indicator } from "../../../shared/schema";
 import { stanceView } from "../../../shared/stance";
 import { fmtTime } from "../../../shared/transcript";
 import type { PostCard, StoredCard } from "../types";
+import { cardLang } from "./card-lang";
 import { intlLocale, locale, t } from "./i18n";
 
 /**
  * How one card is drawn, adapted from the extension's overlay (extension/src/overlay.ts): labels in the
- * interface language around the model's text, which is in the language of the video.
+ * interface language around the model's text, which is in the language of the video; the map's names and notes in
+ * the language of that text (shared/kg-text.ts), so a card never mixes it with the Portuguese of shared/kg.json.
  */
 
 export const kindLabel = (kind: StoredCard["kind"]) => t(`kind.${kind}`);
@@ -70,7 +73,7 @@ export function titleOf(card: StoredCard): string {
 /** "Builds on MMT" / "Apoia-se em MMT": the idea behind a card, or "" when it has none. */
 export function stanceLine(card: StoredCard): string {
   const v = stanceView(card);
-  return v.lead ? t(`role.${v.lead.role}`, { name: v.lead.node.name }) : "";
+  return v.lead ? t(`role.${v.lead.role}`, { name: nodeName(v.lead.node, cardLang(card, locale)) }) : "";
 }
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -156,8 +159,10 @@ function factBlock(card: StoredCard | PostCard): HTMLElement | null {
 /**
  * The full card, in reading order: what was said (paraphrase and exact quote), the idea behind it, the official
  * figure, who disagrees, whether it was tested, what to read. Navigation around it is the overlay's.
+ * `lang`: the language the card is written in when the caller knows it (an X post's); otherwise it is read off the card.
  */
-export function fullCard(card: StoredCard | PostCard, onSeek?: (ms: number) => void, mentions = 1): HTMLElement {
+export function fullCard(card: StoredCard | PostCard, onSeek?: (ms: number) => void, mentions = 1, lang?: KgLang): HTMLElement {
+  const L = lang ?? cardLang(card, locale);
   const box = el("article", "ov-card");
   const meta = el("div", "ov-meta");
   meta.append(el("span", `kind ${card.kind}`, kindLabel(card.kind)));
@@ -177,8 +182,9 @@ export function fullCard(card: StoredCard | PostCard, onSeek?: (ms: number) => v
 
   const v = stanceView(card);
   if (v.lead) {
-    const name = el("p", "ov-stance", t(`role.${v.lead.role}`, { name: v.lead.node.name }));
-    const summary = el("p", "muted", v.lead.role === "contradicts" ? t("card.thatView", { summary: v.lead.node.summary }) : v.lead.node.summary);
+    const name = el("p", "ov-stance", t(`role.${v.lead.role}`, { name: nodeName(v.lead.node, L) }));
+    const leadSummary = nodeSummary(v.lead.node, L);
+    const summary = el("p", "muted", v.lead.role === "contradicts" ? t("card.thatView", { summary: leadSummary }) : leadSummary);
     // Cards since p9 (Claude) explain the link in this video's own terms; the node's summary follows as background.
     // Older cards and Workers AI cards have no context and keep the summary alone.
     if (card.context) box.append(section(t("card.behind"), name, el("p", "ov-context", card.context), summary));
@@ -190,15 +196,15 @@ export function fullCard(card: StoredCard | PostCard, onSeek?: (ms: number) => v
     const ul = el("ul", "ov-points");
     for (const o of v.disagree) {
       const li = el("li");
-      li.append(el("strong", "", o.node.name));
+      li.append(el("strong", "", nodeName(o.node, L)));
       // The model's answer to this claim, when it spoke for this view (checked in the Worker); otherwise the map's note.
-      const answer = card.counterpoint && o.node.id === card.counterpointBy ? card.counterpoint : o.note;
+      const answer = card.counterpoint && o.node.id === card.counterpointBy ? card.counterpoint : edgeNote(o.note, L);
       if (answer) li.append(document.createTextNode(` — ${answer}`));
       ul.append(li);
     }
     box.append(section(t("card.disagree"), ul));
   }
-  if (v.tested.length) box.append(section(t("card.tested"), v.tested.map((x) => `${x.node.name}${x.note ? `: ${x.note}` : ""}`).join(" · ")));
+  if (v.tested.length) box.append(section(t("card.tested"), v.tested.map((x) => `${nodeName(x.node, L)}${x.note ? `: ${edgeNote(x.note, L)}` : ""}`).join(" · ")));
   const refs = [...v.readSpeaker.slice(0, 2).map((r) => `${r.title} (${t("card.readSpeaker")})`), ...v.readOpposing.slice(0, 2).map((r) => `${r.title} (${t("card.readOpposing")})`)];
   if (refs.length) {
     const ul = el("ul", "ov-points");

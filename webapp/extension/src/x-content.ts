@@ -1,3 +1,4 @@
+import { postLanguage } from "../../src/post-language";
 import { relevantPost } from "../../src/post-relevance";
 import type { PostAnalysis, PostSource } from "../../src/types";
 import { el, fullCard } from "../../src/web/cardview";
@@ -139,7 +140,7 @@ function mount(article: HTMLElement, observation: Exclude<Observation, { state: 
         if (!result || !["complete", "empty"].includes(result.status) || !Array.isArray(result.cards) || result.source?.text !== source.text || result.source?.postId !== source.postId) throw new Error("invalid post response");
         body.replaceChildren();
         if (result.status === "empty" && result.cards.length === 0) body.append(el("p", "", t("post.empty")));
-        else if (result.status === "complete" && result.cards.length > 0) for (const card of result.cards) body.append(fullCard(card));
+        else if (result.status === "complete" && result.cards.length > 0) for (const card of result.cards) body.append(fullCard(card, undefined, 1, postLanguage(result.source.lang) ?? undefined));
         else throw new Error("invalid post outcome");
       } catch {
         if (!active || requestGeneration !== generation || !host.isConnected || !currentSource()) return;
