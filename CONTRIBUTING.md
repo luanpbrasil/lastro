@@ -1,10 +1,9 @@
 # Contributing to Lastro
 
 Start with the [codebase guide](docs/codebase-guide.md) and
-[glossary](GLOSSARY.md). The active app, extension, and D1 Worker are in
-`webapp/`; the root extension, KV Worker, and demo site are the original
-implementation. Identify the target before changing a flow. Shared code has
-consumers in both implementations.
+[glossary](GLOSSARY.md). The app, extension, and D1 Worker are in `webapp/`.
+Shared domain code is in `shared/`; the root `scripts/` evals and classifier
+training also consume it.
 
 ## Design and implementation
 
@@ -27,9 +26,8 @@ repository does not require a particular coding assistant, model, or skill pack.
 
 Use the pnpm version pinned by `package.json` and install from the repository
 root with `pnpm install --frozen-lockfile`. Follow the
-[newer app setup](webapp/README.md#run-locally) and
+[app setup](webapp/README.md#run-locally) and
 [extension instructions](webapp/README.md#chrome-extension) for interactive use.
-The [root README](README.md) describes the original implementation's setup.
 
 The extension's default build uses a hosted backend. Build explicitly for the
 local app when testing local changes; rebuilding also requires reloading the
@@ -42,20 +40,21 @@ scripts and dependencies are defined by the package manifests.
 
 | Area | Commands |
 | --- | --- |
-| Newer Worker, web client, or extension | `pnpm --filter lastro-live run typecheck` |
-| Newer app bundle | `pnpm --filter lastro-live run build` |
-| Newer extension bundle | `pnpm --filter lastro-live run ext:build` |
+| Worker, web client, or extension | `pnpm --filter lastro-live run typecheck` |
+| App bundle | `pnpm --filter lastro-live run build` |
+| Extension bundle | `pnpm --filter lastro-live run ext:build` |
 | X request/storage and browser behavior | `pnpm --filter lastro-live run test:posts` |
 | Local D1 schema | `pnpm --filter lastro-live run db:local` |
-| Shared domain behavior | `pnpm run typecheck`, `pnpm run eval`, and newer app typecheck/builds |
-| Original extension or demo | `pnpm run build:ext`, `pnpm run build:site`, and relevant root checks |
+| Shared domain behavior | `pnpm run typecheck`, `pnpm run eval`, app typecheck/builds, and the `webapp` tests that cover it |
+| Model extraction or gold labels | `pnpm run eval:web` (replays `fixtures/web-streams/` at $0; `-- --live` calls Claude) |
+| Knowledge-graph text in English or Spanish | `pnpm --filter lastro-live run test:kg-text` |
 
 The post suite runs Worker tests before extension tests. Overlapping or
 Chrome-first runs have stalled local workerd; preserve this order when running
 the combined suite. Extension fixtures require installed desktop Google Chrome.
 Worker checks use isolated local D1 and controlled model/official-data inputs.
 Fixtures cover UI interaction and source lifecycle without making provider
-calls. Check live X surfaces and newer YouTube behavior when those flows change.
+calls. Check live X surfaces and YouTube behavior when those flows change.
 
 Separate deterministic test results, real-provider observations, and live
 browser evidence. A passing fixture does not establish compatibility with a

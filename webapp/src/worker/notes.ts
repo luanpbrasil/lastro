@@ -4,7 +4,7 @@ import { namesIn } from "./names";
 import { isSafeText } from "./sanitize";
 
 /**
- * p9 context and counterpoint (as in the extension's Worker, shared/prompt.ts): the model writes them as a "notes"
+ * p9 context and counterpoint (first written for the original Worker's prompt): the model writes them as a "notes"
  * array after all units, one per unit. Written inside each unit they changed which nodes the model picked, so they
  * come last. Only Claude is asked for them: Workers AI keeps the shorter reply its neuron budget was measured on,
  * and its cards show the layout without context.

@@ -4,7 +4,7 @@ A web version of Lastro. Paste a YouTube link, press **Listen to this video**, a
 
 This folder also holds a Chrome extension (`extension/`) that brings the same overlay and cards onto youtube.com itself, analysing videos from their captions: see [Chrome extension](#chrome-extension). The page and the extension share the interface code in `src/web/` and the Worker.
 
-Three pages: the app at `/` (`index.html`), a landing page at `/about` (`about.html`) and the privacy policy at `/privacy` (`privacy.html`, also the Chrome Web Store listing's privacy policy; keep it in step with what the Worker stores). The app's interface is in English or Brazilian Portuguese, from the system language (`src/web/i18n.ts`); the landing page is in English. The model writes each card's headline and paraphrase in the language of the video. The knowledge-graph names and summaries from `../shared/` stay in Portuguese.
+Three pages: the app at `/` (`index.html`), a landing page at `/about` (`about.html`) and the privacy policy at `/privacy` (`privacy.html`, also the Chrome Web Store listing's privacy policy; keep it in step with what the Worker stores). The app's interface is in English or Brazilian Portuguese, from the system language (`src/web/i18n.ts`); the landing page is in English. The model writes each card's headline and paraphrase in the language of the video. The knowledge-graph names, summaries and notes from `../shared/` are shown in the card's language (Portuguese, English or Spanish: `../shared/kg-text.ts`).
 
 ```
 Page: YouTube IFrame player
@@ -27,11 +27,11 @@ Page: shows the cards and the history
 
 Polling is the only way cards reach the page, so a video someone has already listened to shows its cards right away. The "Recently analysed" list under the player opens any of them.
 
-The prompt, card schema, knowledge graph and official-data code come from `../shared/`. Everything else is separate from the extension and its Worker.
+The card schema, knowledge graph, stance logic, quote locator, name list, topic classifier and official-data code come from `../shared/`. The prompt is this app's own (`src/worker/factcheck.ts`).
 
 ## Design
 
-**The player overlay is the extension's.** `src/web/overlay.ts` and `src/web/timeline.ts` port `../extension/src/overlay.ts` and `timeline.ts`: a pill over the video ("● Lastro · 7 ideas", with a pause button), one card that pops when its moment plays, and the list of every idea with a "Now" line at the playhead. Pop-up rules:
+**The player overlay is the extension's.** `src/web/overlay.ts` and `src/web/timeline.ts` port the first extension's overlay and timeline: a pill over the video ("● Lastro · 7 ideas", with a pause button), one card that pops when its moment plays, and the list of every idea with a "Now" line at the playhead. Pop-up rules:
 - at least 40 s between pop-ups, none in the first 10 s, each idea once, never over the open list;
 - cards saved earlier pop as the playhead reaches them, exactly as in the extension;
 - cards analysed while you listen arrive minutes after the speech, so they pop when they arrive.
@@ -80,14 +80,14 @@ Each case is logged as `politics_filtered` in `wrangler tail`.
 
 "PL" is also a bill (projeto de lei: "PL 1087", "o PL da reforma"), so the list counts it as the party only after "partido" or next to another party acronym ("PT e PL"), never before a number. Alexandre de Moraes is on the list, in full and as "Moraes", although he is a justice, because a card naming him reads as partisan. Short forms cards use ("Moraes", "Nikolas", "Ciro") are listed too; "Marina" and "Michelle" alone are not, being common first names.
 
-**Context and counterpoint (p9, Claude only).** After all units, Claude writes a `notes` array, one note per unit, as the extension's Worker does (`shared/prompt.ts`; the rules are in `src/worker/notes.ts`):
+**Context and counterpoint (p9, Claude only).** After all units, Claude writes a `notes` array, one note per unit, as the original Worker's prompt did (the rules are in `src/worker/notes.ts`):
 - `context`: why the claim belongs to its first node, in the speaker's own terms. The card shows it under "The idea behind it", before the node's summary.
 - `counterpoint`: how the opposing view would answer. It is kept only when the model names (`against`) a view the card already lists under "Who disagrees" (`shared/stance.ts`); otherwise that list keeps the map's note on the link.
 - Both may use only the transcript and the map: no new names, numbers, dates or works, no party or politician, never who is right.
 
 The notes come after the units because, written inside each unit, they changed which nodes the model picked. A card is saved to D1 once its note arrives (the page polls new cards by id, so a card saved earlier would never show its note), so a chunk's cards land a few seconds later than before. A reply cut off in the notes still saves every card, without context. Workers AI is not asked for notes (`SYSTEM_NO_NOTES`, same schema without `notes`): its neuron budget was measured on the shorter reply. Its cards, and cards saved before p9, show the layout without context. Cards are stored as JSON, so no migration was needed.
 
-`pnpm eval:web` (repository root) runs the gold eval on this path: each gold transcript is cut into the page's uploads, analysed with the Worker's context and known ideas, and checked like the root eval. Recorded replies in `fixtures/web-streams/` replay at $0; `-- --live --tag <name> --runs 3` records new ones.
+`pnpm eval:web` (repository root) runs the gold eval on this path: each gold transcript is cut into the page's uploads, analysed with the Worker's context and known ideas, and checked against the gold labels in `eval/gold/` (`scripts/gold-checks.ts`). Recorded replies in `fixtures/web-streams/` replay at $0; `-- --live --tag <name> --runs 3` records new ones.
 
 On the eval transcripts (via Workers AI, since no Anthropic key was available locally), 2 minutes of English ASR-style speech gave 10 cards, and the 13 real Portuguese uploads from production gave 36 cards (9 under the old prompt).
 
@@ -158,7 +158,7 @@ Cloudflare's free allowance is per account. If anything else on the account uses
 
 ## Chrome extension
 
-`extension/` is Lastro for youtube.com, built from this app's code: the same overlay (`src/web/overlay.ts`, `overlay.css`, `cardview.ts`, `timeline.ts`), strings (`i18n.ts`), uploader and speech recognition (`transcriber.ts`), and the same Worker and D1. It replaces the first extension (`../extension`) and its Worker for this app; the two can be installed side by side, but there's no reason to.
+`extension/` is Lastro for youtube.com, built from this app's code: the same overlay (`src/web/overlay.ts`, `overlay.css`, `cardview.ts`, `timeline.ts`), strings (`i18n.ts`), uploader and speech recognition (`transcriber.ts`), and the same Worker and D1. It replaces the first extension and its Worker, which have been removed from the repository.
 
 ```
 YouTube tab
@@ -260,7 +260,7 @@ pnpm wrangler d1 execute lastro-live --remote --command "DELETE FROM cards WHERE
 
 ## X post context
 
-The newer extension also contextualizes selected public Portuguese, English and Spanish X posts on
+The extension also contextualizes selected public Portuguese, English and Spanish X posts on
 home, detail, search, and profile feeds. Use the Lastro action in the post header;
 the toolbar action remains YouTube listening. The standalone app has no X-post
 paste input. See the [X feature contract](../docs/features/x/README.md) for the

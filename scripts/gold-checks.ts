@@ -1,6 +1,6 @@
 /**
- * The gold checks on one video's cards, shared by the root eval (recorded Worker streams) and eval:web (the webapp's
- * Claude path). `check` counts and prints each failure; the returned lines are the per-case summary.
+ * The gold checks on one video's cards, used by eval:web (the webapp's Claude path, scripts/eval-web.ts). `check`
+ * counts and prints each failure; the returned lines are the per-case summary.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { node } from "../shared/kg";

@@ -4,7 +4,7 @@ import { segmentsFromJson3 } from "../../../shared/transcript";
 import { onTranscriptResponse } from "./panel";
 
 /**
- * What the content script reads from YouTube's page, as the first extension did (extension/src/content.ts):
+ * What the content script reads from YouTube's page, as the first extension's content script did:
  * the player's caption responses and video details, passed on by hook.ts, and the player's controls.
  */
 
