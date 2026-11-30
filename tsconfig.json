@@ -17,7 +17,6 @@
   },
   "include": [
     "shared",
-    "worker/src",
     "scripts"
   ]
 }

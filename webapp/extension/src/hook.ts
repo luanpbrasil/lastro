@@ -1,5 +1,5 @@
-// Copied from extension/src/hook.ts (the first extension), which reads captions the same way. Added here: switching
-// an auto-dubbed video's captions to its original language (__lastro_track_req, at the end).
+// Copied from the first extension's hook.ts (removed from the repository), which read captions the same way.
+// Added here: switching an auto-dubbed video's captions to its original language (__lastro_track_req, at the end).
 /**
  * Runs in the page's MAIN world at document_start, before the YouTube player loads.
  * Passes two of the page's own responses to the content script. No extra request is made: we read what the page received.

@@ -4,7 +4,7 @@
  * Each gold transcript is cut into the uploads the webapp's page would send (src/web/uploader.ts: first after 15 s,
  * then every 30 s or once ~900 characters build up), cleaned like the Worker cleans them, and analysed chunk by chunk
  * with the context and "ideas already recorded" the Worker builds (src/worker/index.ts runChunk). The cards then go
- * through the same gold checks as the root eval (scripts/gold-checks.ts).
+ * through the gold checks in scripts/gold-checks.ts.
  *
  *   pnpm eval:web                                   replay every recorded run in fixtures/web-streams/ ($0, offline)
  *   pnpm eval:web -- --live --tag <name> --runs 3   call Claude, record fixtures/web-streams/<name>/<video>.r<N>.json

@@ -1,4 +1,4 @@
-// Copied from extension/src/panel.ts (the first extension); only the import paths differ.
+// Copied from the first extension's panel.ts (removed from the repository); only the import paths differ.
 import type { Segment } from "../../../shared/schema";
 import { parseClock, segmentsFromTranscriptResponse } from "../../../shared/transcript";
 

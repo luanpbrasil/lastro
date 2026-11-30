@@ -1,7 +1,7 @@
 # X post context
 
 Lastro adds context to economic and political claims in selected public
-Portuguese, English and Spanish posts on X. It uses the newer [app and extension](../../../webapp/README.md).
+Portuguese, English and Spanish posts on X. It uses the [app and extension](../../../webapp/README.md).
 This document is the maintained feature contract; implementation tickets and
 change-specific validation evidence belong in GitHub.
 
@@ -137,7 +137,7 @@ Follow [contribution verification](../../../CONTRIBUTING.md#verification) and
 [Worker checks](../../../webapp/tests/posts-worker.test.mjs) use isolated D1 and
 controlled model/official-data responses. [Extension checks](../../../webapp/tests/posts-extension.test.mjs)
 cover source isolation, local filtering, lifecycle, presentation, empty/error
-states, retry, and newer YouTube saved-card interaction with controlled inputs.
+states, retry, and YouTube saved-card interaction with controlled inputs.
 
 Check live home/detail/search/profile behavior, protected and expanded-post
 markers, and YouTube regressions when those assumptions change. Representative

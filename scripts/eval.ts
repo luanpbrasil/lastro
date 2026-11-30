@@ -1,16 +1,17 @@
 /**
- * Eval, $0 by default.
+ * Eval of the shared code, $0, no model call.
  * 1. Card stance logic (eval/stance-cases.json) against shared/stance.ts.
- * 2. Model labels (eval/gold/*.json) against recorded streams in fixtures/streams/ (or --stream <file>).
+ * 2. Graph rules on shared/kg.json.
+ * 3. Transcript panel parsing (shared/transcript.ts).
+ * Model output against the gold labels is checked by `pnpm eval:web` (scripts/eval-web.ts).
  *
- *   npm run eval [-- --stream fixtures/streams/<videoId>.ndjson]
+ *   pnpm eval
  */
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import type { Card, NodeRole, StreamEvent } from "../shared/schema";
+import { readFileSync } from "node:fs";
+import type { NodeRole } from "../shared/schema";
 import { stanceView } from "../shared/stance";
 import { KG, node, opponents, schoolsOf } from "../shared/kg";
 import { looseNorm, parseClock, segmentsFromTranscriptResponse } from "../shared/transcript";
-import { goldChecks } from "./gold-checks";
 
 interface StanceCase {
   name: string;
@@ -58,28 +59,7 @@ for (const c of stance) {
   console.log(`  ${fail === before ? "✓" : "✗"} ${c.name}`);
 }
 
-console.log("\n2. Model labels vs gold (recorded streams)");
-const args = process.argv.slice(2);
-const si = args.indexOf("--stream");
-for (const f of readdirSync("eval/gold").filter((x) => x.endsWith(".json"))) {
-  const gold = JSON.parse(readFileSync(`eval/gold/${f}`, "utf8"));
-  const stream = si >= 0 ? args[si + 1] : `fixtures/streams/${gold.videoId}.ndjson`;
-  if (!existsSync(stream)) {
-    console.log(`  - ${gold.videoId}: no recorded stream at ${stream}; run npm run analyze first`);
-    continue;
-  }
-  const events = readFileSync(stream, "utf8")
-    .trim()
-    .split("\n")
-    .map((l) => JSON.parse(l) as StreamEvent);
-  const cards = events.flatMap((e) => (e.type === "card" ? [e.card as Card] : []));
-  for (const e of events) if (e.type === "enrich" && cards[e.card]) Object.assign(cards[e.card], { context: e.context, counterpoint: e.counterpoint, counterpointBy: e.counterpointBy });
-  const meta = events.find((e) => e.type === "meta");
-  const version = meta?.type === "meta" ? Number(meta.promptVersion.slice(1)) : 0;
-  for (const line of goldChecks(gold, cards, version, check)) console.log(line);
-}
-
-console.log("\n3. Graph rules");
+console.log("\n2. Graph rules");
 {
   const before = fail;
   const DOMAINS = ["economia", "politica", "filosofia"];
@@ -96,7 +76,7 @@ console.log("\n3. Graph rules");
   console.log(`  ${fail === before ? "✓" : "✗"} ${KG.nodes.length} nodes, ${KG.edges.length} edges: domains, opponents, no parties or politicians`);
 }
 
-console.log("\n4. Transcript panel parsing (synthetic get_transcript response)");
+console.log("\n3. Transcript panel parsing (synthetic get_transcript response)");
 {
   const before = fail;
   const seg = (startMs: string, endMs: string, text: string) => ({

@@ -6,7 +6,6 @@
 
 node_modules/
 .wrangler/
-extension/dist/
 *.log
 .DS_Store
 spend.csv
@@ -15,10 +14,8 @@ spend.csv
 # Personal context, workflows, and archived agent runs
 /.local/
 fixtures/transcripts/
-extension/dist-demo/
 
 # topic classifier: local data (captions, titles, descriptions); only ids + labels are committed
 scripts/classifier/.venv/
 data/classifier/raw/
 __pycache__/
-site/dist/
