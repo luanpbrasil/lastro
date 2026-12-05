@@ -47,7 +47,7 @@ A video is analysed once and its cards are shared: the next viewer sees them at 
 | --- | --- |
 | [`webapp/`](webapp/README.md) | The Worker (`lastro-live`), the web pages, the Chrome extension (`webapp/extension/`), D1 migrations and tests |
 | [`shared/`](shared/) | Knowledge graph and its English and Spanish texts, card schema, stance logic, quote locator, name list, topic classifier and model, official-data indicators, transcript helpers |
-| [`docs/`](docs/) | [Codebase guide](docs/codebase-guide.md) and feature contracts ([X posts](docs/features/x/README.md)) |
+| [`docs/`](docs/) | [Codebase guide](docs/codebase-guide.md), feature contracts ([X posts](docs/features/x/README.md)) and dated reports from before 0.1.0 ([`docs/archive/`](docs/archive/)) |
 | [`scripts/`](scripts/) | Evals, the official-data check, the knowledge-graph coverage probe, topic-classifier training (`scripts/classifier/`) |
 | [`eval/`](eval/) | Gold labels and transcripts, stance cases, classifier and eval reports |
 | [`fixtures/web-streams/`](fixtures/web-streams/) | Recorded model replies, so the gold eval replays at $0 |
