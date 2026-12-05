@@ -2,7 +2,7 @@
   "name": "lastro",
   "private": true,
   "version": "0.1.0",
-  "description": "Lastro: context cards for economic and political claims in YouTube videos and X posts (Hack Brasil 2026)",
+  "description": "Lastro: context cards for economic and political claims in YouTube videos and X posts",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@11.5.2",

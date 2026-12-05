@@ -2,14 +2,12 @@
 
 Context cards for economic and political claims in YouTube videos and X posts. While you watch or read, Lastro shows where an idea comes from (school of thought, thinkers, Brazilian episodes), who argues the opposite, what to read for and against, and what the official figures say. It never says who is right.
 
-Hack Brasil 2026 · track: Acesso à educação.
-
 **Working on the code?** Start with the [codebase guide](docs/codebase-guide.md), the [glossary](GLOSSARY.md) and [Contributing](CONTRIBUTING.md). The app's full design and operations notes are in [`webapp/README.md`](webapp/README.md).
 
 ## Try it
 
 - **Web app: [lastro.lovu.club](https://lastro.lovu.club).** Open a video from "Recently analysed" to see its cards at once. To analyse a new one, paste a YouTube link, press **Listen to this video**, choose **this tab** and turn on **Share tab audio** (desktop Chrome). The first cards arrive about half a minute after listening starts. [How it works](https://lastro.lovu.club/about) · [Privacy](https://lastro.lovu.club/privacy).
-- **Chrome extension**, for youtube.com and x.com. Build it from this repository (see [Run locally](#run-locally)); it talks to the hosted app by default. On YouTube it analyses economics and politics videos from their captions, so cards are ready before their moment. On X it adds a **Lastro** button to relevant Portuguese, English and Spanish posts.
+- **Chrome extension**, for youtube.com and x.com: [install it from the Chrome Web Store](https://chromewebstore.google.com/detail/lastro/hpgajbjlcffjhhcdmedjpnkkoakpkhfa). To work on it, build it from this repository instead (see [Run locally](#run-locally)); that build also talks to the hosted app by default. On YouTube it analyses economics and politics videos from their captions, so cards are ready before their moment. On X it adds a **Lastro** button to relevant Portuguese, English and Spanish posts.
 
 ## What a card shows
 
