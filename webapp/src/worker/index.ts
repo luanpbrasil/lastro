@@ -133,6 +133,14 @@ export default {
   },
 };
 
+/** Which build is live: the commit and build time vite.config.ts set ("dev" and null in bundles built without them). */
+function getVersion(): Response {
+  return json({
+    commit: typeof __LASTRO_COMMIT__ === "string" ? __LASTRO_COMMIT__ : "dev",
+    builtAt: typeof __LASTRO_BUILT_AT__ === "string" ? __LASTRO_BUILT_AT__ : null,
+  });
+}
+
 async function readBody(req: Request): Promise<Record<string, unknown> | null> {
   const raw = await req.text().catch(() => "");
   if (!raw || raw.length > MAX_BODY_CHARS) return null;
@@ -532,14 +540,6 @@ async function getCoverage(env: Env, videoId: string): Promise<Response> {
 const HISTORY_SIZE = 24;
 
 /** The most recently analysed videos, for the history on the page. Reads at most HISTORY_SIZE rows. */
-/** Which build is live: the commit and build time vite.config.ts set ("dev" and null in bundles built without them). */
-function getVersion(): Response {
-  return json({
-    commit: typeof __LASTRO_COMMIT__ === "string" ? __LASTRO_COMMIT__ : "dev",
-    builtAt: typeof __LASTRO_BUILT_AT__ === "string" ? __LASTRO_BUILT_AT__ : null,
-  });
-}
-
 async function getVideos(env: Env): Promise<Response> {
   const rows = await env.DB.prepare("SELECT id, title, author, card_count, fact_count, analysed_at FROM videos WHERE analysed_at IS NOT NULL ORDER BY analysed_at DESC LIMIT ?")
     .bind(HISTORY_SIZE)
