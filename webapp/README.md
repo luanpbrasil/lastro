@@ -114,6 +114,8 @@ pnpm run deploy    # vite build, then wrangler deploy (`run` is needed: `pnpm de
 
 `pnpm preview` builds and serves the production output locally, with the `_headers` security headers that `pnpm dev` leaves out.
 
+`GET /api/version` returns the commit the Worker was built from and when (`{ "commit": "2890e2e", "builtAt": "…" }`), to tell which build is live. The build takes the commit from `git rev-parse --short HEAD`, or from `LASTRO_COMMIT` when set; outside a git checkout it is `dev`.
+
 The app is served at `https://lastro-live.<your-subdomain>.workers.dev`. For a new account, create the database first with `pnpm wrangler d1 create lastro-live` and put its id in `wrangler.toml`.
 
 ## Model
