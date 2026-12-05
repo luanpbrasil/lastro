@@ -46,15 +46,19 @@ export function onPageMessage(e: MessageEvent): void {
   }
 }
 
-/** Title, full description and audio/caption tracks from the page's player data, via hook.ts; null if no matching data in time. */
-type PlayerMeta = { title: string; description: string; tracks: PlayerTracks | null };
+/**
+ * Title, full description, publish date (YYYY-MM-DD, "" if unknown) and audio/caption tracks from the page's player
+ * data, via hook.ts; null if no matching data in time.
+ */
+type PlayerMeta = { title: string; description: string; published: string; tracks: PlayerTracks | null };
 const META_REPLY_MS = 4_000; // the hook waits up to 3 s for a matching response
 const metaWaiters = new Map<string, (m: PlayerMeta | null) => void>();
 function onMetaMessage(e: MessageEvent): void {
   const done = metaWaiters.get(String(e.data.videoId));
   if (!done) return;
   metaWaiters.delete(String(e.data.videoId));
-  done(e.data.found ? { title: String(e.data.title ?? ""), description: String(e.data.description ?? ""), tracks: cleanTracks(e.data.tracks) } : null);
+  const published = /^\d{4}-\d{2}-\d{2}/.exec(String(e.data.published ?? ""))?.[0] ?? "";
+  done(e.data.found ? { title: String(e.data.title ?? ""), description: String(e.data.description ?? ""), published, tracks: cleanTracks(e.data.tracks) } : null);
 }
 
 export async function videoMeta(videoId: string): Promise<PlayerMeta> {
@@ -75,6 +79,7 @@ export async function videoMeta(videoId: string): Promise<PlayerMeta> {
   return {
     title: (h1?.textContent ?? document.title.replace(/ - YouTube$/, "")).trim(),
     description: document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content ?? "",
+    published: "",
     tracks: null,
   };
 }

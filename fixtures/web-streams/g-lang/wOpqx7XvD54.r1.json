@@ -1,0 +1,1779 @@
+{
+ "tag": "g-lang",
+ "videoId": "wOpqx7XvD54",
+ "run": 1,
+ "chunker": "uploader",
+ "at": "2026-12-05T01:43:11.314Z",
+ "chunks": [
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [],
+    "segments": [
+     {
+      "s": 320,
+      "d": 4120,
+      "t": "Bom, a situação fiscal do país, né? Ou"
+     },
+     {
+      "s": 2760,
+      "d": 3280,
+      "t": "essa semana nós temos reunião do Banco"
+     },
+     {
+      "s": 4440,
+      "d": 3160,
+      "t": "Central, do Comitê de Política Monetária"
+     },
+     {
+      "s": 6040,
+      "d": 3400,
+      "t": "do Banco Central para decisão sobre a"
+     },
+     {
+      "s": 7600,
+      "d": 4480,
+      "t": "taxa de juros Selic."
+     }
+    ],
+    "knownIdeas": []
+   },
+   "text": "{\"units\":[{\"headline\":\"Situação fiscal do país em destaque\",\"quote\":\"a situação fiscal do país, né? Ou essa semana nós temos reunião do Banco Central\",\"paraphrase\":\"A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Reunião do Copom define a Selic\",\"quote\":\"do Comitê de Política Monetária do Banco Central para decisão sobre a taxa de juros Selic\",\"paraphrase\":\"A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.\",\"kind\":\"fact\",\"nodes\":[{\"id\":\"s_novoconsenso\",\"role\":\"echoes\"}],\"indicator\":\"selic_meta\",\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"A ideia de que a dívida pública alta limita o efeito dos juros sobre a inflação aparece aqui como pano de fundo, no mesmo raciocínio de que a trajetória fiscal condiciona a política monetária.\",\"against\":\"s_mmt\",\"counterpoint\":\"Quem defende a MMT diria que um governo que emite a própria moeda não fica sem recursos, e que o limite do gasto é a inflação, não a dívida.\"},{\"i\":1,\"context\":\"A reunião do Copom é o mecanismo central do regime de metas de inflação, em que o Banco Central move a taxa básica para levar a inflação à meta.\",\"against\":null,\"counterpoint\":\"\"}]}",
+   "usage": {
+    "input_tokens": 293,
+    "cache_creation_input_tokens": 13724,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 13724,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 596,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.0020428,
+   "ms": 5218,
+   "firstCardMs": 4847
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 320,
+      "d": 4120,
+      "t": "Bom, a situação fiscal do país, né? Ou"
+     },
+     {
+      "s": 2760,
+      "d": 3280,
+      "t": "essa semana nós temos reunião do Banco"
+     },
+     {
+      "s": 4440,
+      "d": 3160,
+      "t": "Central, do Comitê de Política Monetária"
+     },
+     {
+      "s": 6040,
+      "d": 3400,
+      "t": "do Banco Central para decisão sobre a"
+     },
+     {
+      "s": 7600,
+      "d": 4480,
+      "t": "taxa de juros Selic."
+     }
+    ],
+    "segments": [
+     {
+      "s": 9440,
+      "d": 5760,
+      "t": "E o juro é o principal problema da"
+     },
+     {
+      "s": 12080,
+      "d": 3960,
+      "t": "economia hoje no país e é um problema"
+     },
+     {
+      "s": 15200,
+      "d": 2960,
+      "t": "que"
+     },
+     {
+      "s": 16040,
+      "d": 4120,
+      "t": "se que é uma consequência da situação"
+     },
+     {
+      "s": 18160,
+      "d": 3600,
+      "t": "fiscal do país. O ideal seria que o"
+     },
+     {
+      "s": 20160,
+      "d": 3880,
+      "t": "Copom se reunisse já com alguma"
+     },
+     {
+      "s": 21760,
+      "d": 4960,
+      "t": "sinalização por parte do presidente"
+     },
+     {
+      "s": 24040,
+      "d": 5240,
+      "t": "Lula, seja da formação da equipe e"
+     }
+    ],
+    "knownIdeas": [
+     "A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.",
+     "A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Juro alto é o principal problema da economia\",\"quote\":\"E o juro é o principal problema da economia hoje no país e é um problema\",\"paraphrase\":\"O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_novoconsenso\",\"role\":\"relies_on\"},{\"id\":\"s_austeridade\",\"role\":\"echoes\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Juro alto seria consequência da situação fiscal\",\"quote\":\"é um problema que se que é uma consequência da situação fiscal do país\",\"paraphrase\":\"O falante sustenta que o juro alto é consequência da situação fiscal do país.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"},{\"id\":\"i_regras_fiscais\",\"role\":\"echoes\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Copom deveria ter sinal do governo\",\"quote\":\"O ideal seria que o Copom se reunisse já com alguma sinalização por parte do presidente\",\"paraphrase\":\"O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.\",\"kind\":\"forecast\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"Quem vê o juro alto como o centro do problema costuma partir da ideia de que a taxa básica controla a inflação e precisa ser bem calibrada, como no novo consenso de metas.\",\"against\":\"s_mmt\",\"counterpoint\":\"A MMT diria que o juro alto é um custo que o governo impõe a si mesmo ao pagar a dívida, e que o problema real é outro, não a taxa em si.\"},{\"i\":1,\"context\":\"A ligação entre juro e fiscal é o raciocínio típico da dominância fiscal: com dívida alta, o juro não consegue controlar a inflação sozinho e a trajetória das contas volta a pesar.\",\"against\":\"s_mmt\",\"counterpoint\":\"Para a MMT, um país que emite a própria moeda não fica sem ela, e a dívida não força o juro para cima da mesma maneira que a dominância fiscal supõe.\"},{\"i\":2,\"context\":\"A ideia de que o Banco Central deve receber um sinal fiscal antes de decidir segue a lógica da dominância fiscal, em que a credibilidade das contas afeta diretamente as expectativas de inflação.\",\"against\":\"s_novoconsenso\",\"counterpoint\":\"O novo consenso sustenta que o Banco Central independente deve decidir pela inflação, sem depender de sinais do Executivo, para preservar a credibilidade da meta.\"}]}",
+   "usage": {
+    "input_tokens": 546,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 972,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.0006778400000000001,
+   "ms": 4978,
+   "firstCardMs": 3504
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 9440,
+      "d": 5760,
+      "t": "E o juro é o principal problema da"
+     },
+     {
+      "s": 12080,
+      "d": 3960,
+      "t": "economia hoje no país e é um problema"
+     },
+     {
+      "s": 15200,
+      "d": 2960,
+      "t": "que"
+     },
+     {
+      "s": 16040,
+      "d": 4120,
+      "t": "se que é uma consequência da situação"
+     },
+     {
+      "s": 18160,
+      "d": 3600,
+      "t": "fiscal do país. O ideal seria que o"
+     },
+     {
+      "s": 20160,
+      "d": 3880,
+      "t": "Copom se reunisse já com alguma"
+     },
+     {
+      "s": 21760,
+      "d": 4960,
+      "t": "sinalização por parte do presidente"
+     },
+     {
+      "s": 24040,
+      "d": 5240,
+      "t": "Lula, seja da formação da equipe e"
+     }
+    ],
+    "segments": [
+     {
+      "s": 26720,
+      "d": 4240,
+      "t": "também de qual vai ser o posicionamento"
+     },
+     {
+      "s": 29280,
+      "d": 5080,
+      "t": "dele em relação à dívida pública do"
+     },
+     {
+      "s": 30960,
+      "d": 5080,
+      "t": "país. Mas não tem nenhuma posição ainda."
+     },
+     {
+      "s": 34360,
+      "d": 3520,
+      "t": "E isso deixa o terreno fértil para"
+     },
+     {
+      "s": 36040,
+      "d": 4200,
+      "t": "conjecturas. No final de semana, ontem"
+     },
+     {
+      "s": 37880,
+      "d": 4480,
+      "t": "inclusive, saiu uma informação de que"
+     },
+     {
+      "s": 40240,
+      "d": 4840,
+      "t": "ele teria uma reunião nesta semana com o"
+     },
+     {
+      "s": 42360,
+      "d": 5040,
+      "t": "economista André Lara Resende."
+     },
+     {
+      "s": 45080,
+      "d": 4000,
+      "t": "Vamos lembrar que foi um dos criadores"
+     },
+     {
+      "s": 47400,
+      "d": 5040,
+      "t": "do Plano Real, também da Lei de"
+     },
+     {
+      "s": 49080,
+      "d": 5320,
+      "t": "Responsabilidade Fiscal. E ele teve um"
+     },
+     {
+      "s": 52440,
+      "d": 4360,
+      "t": "artigo que foi publicado recentemente no"
+     },
+     {
+      "s": 54400,
+      "d": 4760,
+      "t": "qual ele defende uma redução"
+     }
+    ],
+    "knownIdeas": [
+     "O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.",
+     "O falante sustenta que o juro alto é consequência da situação fiscal do país.",
+     "O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira.",
+     "A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.",
+     "A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Juro alto é consequência da situação fiscal\",\"quote\":\"se que é uma consequência da situação fiscal do país. O ideal seria que o\",\"paraphrase\":\"O falante afirma que o juro alto é consequência da situação fiscal do país.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"},{\"id\":\"s_ftpl\",\"role\":\"echoes\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Copom deveria ouvir sinal fiscal de Lula\",\"quote\":\"Copom se reunisse já com alguma sinalização por parte do presidente Lula, seja da formação da equipe\",\"paraphrase\":\"O falante defende que o Copom se reúna já com algum sinal do presidente sobre a política fiscal e a equipe.\",\"kind\":\"forecast\",\"nodes\":[{\"id\":\"s_ftpl\",\"role\":\"relies_on\"},{\"id\":\"i_bc_autonomo\",\"role\":\"contradicts\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Falta de posição do governo abre espaço a especulação\",\"quote\":\"Mas não tem nenhuma posição ainda. E isso deixa o terreno fértil para\",\"paraphrase\":\"O falante afirma que a ausência de posição do governo sobre a dívida pública deixa espaço para especulações.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_ftpl\",\"role\":\"echoes\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Lara Resende criou Plano Real e Lei de Responsabilidade Fiscal\",\"quote\":\"Vamos lembrar que foi um dos criadores do Plano Real, também da Lei de\",\"paraphrase\":\"A apresentadora lembra que André Lara Resende foi um dos criadores do Plano Real e da Lei de Responsabilidade Fiscal.\",\"kind\":\"fact\",\"nodes\":[{\"id\":\"e_plano_real\",\"role\":\"relies_on\"},{\"id\":\"i_regras_fiscais\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"Ao ligar o juro alto à situação fiscal, o argumento segue a lógica de que dívida elevada limita o efeito dos juros sobre a inflação.\",\"against\":\"s_novoconsenso\",\"counterpoint\":\"Quem segue o novo consenso responde que o banco central controla a inflação com juros e que a origem fiscal não muda esse papel.\"},{\"i\":1,\"context\":\"Pedir sinal fiscal antes da decisão de juros indica que a credibilidade das contas públicas condiciona a política monetária.\",\"against\":\"i_bc_autonomo\",\"counterpoint\":\"Defensores da autonomia do Banco Central dizem que o Copom deve decidir sem depender de sinais do governo, para proteger a política de juros de pressões políticas.\"},{\"i\":2,\"context\":\"A tese de que a incerteza fiscal alimenta expectativas e pressiona a inflação é central na visão de que o fiscal define o nível de preços.\",\"against\":\"s_novoconsenso\",\"counterpoint\":\"Para o novo consenso, expectativas ancoradas pela regra de metas bastam, e a incerteza fiscal não precisa ser resolvida antes da decisão de juros.\"},{\"i\":3,\"context\":\"Lara Resende foi um dos formuladores do Plano Real e da LRF, o que dá peso às suas ideias sobre contas públicas e juros.\",\"against\":null,\"counterpoint\":\"\"}]}",
+   "usage": {
+    "input_tokens": 809,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1224,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.00083014,
+   "ms": 5554,
+   "firstCardMs": 5206
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 34360,
+      "d": 3520,
+      "t": "E isso deixa o terreno fértil para"
+     },
+     {
+      "s": 36040,
+      "d": 4200,
+      "t": "conjecturas. No final de semana, ontem"
+     },
+     {
+      "s": 37880,
+      "d": 4480,
+      "t": "inclusive, saiu uma informação de que"
+     },
+     {
+      "s": 40240,
+      "d": 4840,
+      "t": "ele teria uma reunião nesta semana com o"
+     },
+     {
+      "s": 42360,
+      "d": 5040,
+      "t": "economista André Lara Resende."
+     },
+     {
+      "s": 45080,
+      "d": 4000,
+      "t": "Vamos lembrar que foi um dos criadores"
+     },
+     {
+      "s": 47400,
+      "d": 5040,
+      "t": "do Plano Real, também da Lei de"
+     },
+     {
+      "s": 49080,
+      "d": 5320,
+      "t": "Responsabilidade Fiscal. E ele teve um"
+     },
+     {
+      "s": 52440,
+      "d": 4360,
+      "t": "artigo que foi publicado recentemente no"
+     },
+     {
+      "s": 54400,
+      "d": 4760,
+      "t": "qual ele defende uma redução"
+     }
+    ],
+    "segments": [
+     {
+      "s": 56800,
+      "d": 4760,
+      "t": "a força da taxa de juro no país, fazendo"
+     },
+     {
+      "s": 59160,
+      "d": 4680,
+      "t": "uma inversão do raciocínio."
+     },
+     {
+      "s": 61560,
+      "d": 4000,
+      "t": "E que de que"
+     },
+     {
+      "s": 63840,
+      "d": 3560,
+      "t": "a reduzir a dívida pública poderia"
+     },
+     {
+      "s": 65560,
+      "d": 3600,
+      "t": "começar por uma redução do juro, porque"
+     },
+     {
+      "s": 67400,
+      "d": 3520,
+      "t": "uma parte muito grande da dívida"
+     },
+     {
+      "s": 69160,
+      "d": 3760,
+      "t": "pública, como a gente tem dito aqui no"
+     },
+     {
+      "s": 70920,
+      "d": 3480,
+      "t": "Gaúcha Atualidades, se deve ao juro alto"
+     },
+     {
+      "s": 72920,
+      "d": 2880,
+      "t": "que a gente música paga."
+     },
+     {
+      "s": 74400,
+      "d": 4240,
+      "t": "A gente, porque a gente paga, né,"
+     },
+     {
+      "s": 75800,
+      "d": 4320,
+      "t": "Andressa? Eu e tu pagamos, né? Não é só"
+     },
+     {
+      "s": 78640,
+      "d": 2920,
+      "t": "lá o cofre público, é o dinheiro que a"
+     },
+     {
+      "s": 80120,
+      "d": 3360,
+      "t": "gente manda para o cofre público que"
+     },
+     {
+      "s": 81560,
+      "d": 4120,
+      "t": "paga a dívida pública."
+     },
+     {
+      "s": 83480,
+      "d": 4760,
+      "t": "E aí ele acredita que reduzir a taxa de"
+     }
+    ],
+    "knownIdeas": [
+     "A apresentadora lembra que André Lara Resende foi um dos criadores do Plano Real e da Lei de Responsabilidade Fiscal.",
+     "O falante afirma que a ausência de posição do governo sobre a dívida pública deixa espaço para especulações.",
+     "O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.",
+     "O falante sustenta que o juro alto é consequência da situação fiscal do país.",
+     "O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira.",
+     "A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.",
+     "A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Juro alto contribui para a dívida pública\",\"quote\":\"uma parte muito grande da dívida pública, como a gente tem dito aqui no Gaúcha Atualidades, se deve ao juro alto\",\"paraphrase\":\"O falante afirma que uma parte grande da dívida pública decorre dos juros altos pagos sobre ela.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"},{\"id\":\"s_novoconsenso\",\"role\":\"contradicts\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Reduzir juros para reduzir a dívida\",\"quote\":\"a reduzir a dívida pública poderia começar por uma redução do juro\",\"paraphrase\":\"O falante sustenta que reduzir a dívida pública poderia começar por reduzir a taxa de juros.\",\"kind\":\"forecast\",\"nodes\":[{\"id\":\"s_austeridade\",\"role\":\"contradicts\"},{\"id\":\"s_keynes\",\"role\":\"echoes\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"A ideia de que o juro alto encarece a dívida e pressiona as contas segue a lógica de que, com dívida elevada, a política monetária afeta diretamente o orçamento público.\",\"against\":\"s_novoconsenso\",\"counterpoint\":\"Para o novo consenso, juros altos são o instrumento para controlar a inflação, e o custo da dívida deve ser tratado com ajuste fiscal, não com corte de juros.\"},{\"i\":1,\"context\":\"Propor começar a reduzir a dívida pela queda dos juros inverte a ordem usual de ajuste fiscal, aproximando-se da visão de que o gasto e a demanda sustentam a economia.\",\"against\":\"s_austeridade\",\"counterpoint\":\"Para a austeridade, a dívida só cai com corte de gastos e confiança fiscal; reduzir juros sem ajuste das contas não resolveria o problema.\"}]}",
+   "usage": {
+    "input_tokens": 997,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 690,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.00058194,
+   "ms": 3424,
+   "firstCardMs": 2712
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 67400,
+      "d": 3520,
+      "t": "uma parte muito grande da dívida"
+     },
+     {
+      "s": 69160,
+      "d": 3760,
+      "t": "pública, como a gente tem dito aqui no"
+     },
+     {
+      "s": 70920,
+      "d": 3480,
+      "t": "Gaúcha Atualidades, se deve ao juro alto"
+     },
+     {
+      "s": 72920,
+      "d": 2880,
+      "t": "que a gente música paga."
+     },
+     {
+      "s": 74400,
+      "d": 4240,
+      "t": "A gente, porque a gente paga, né,"
+     },
+     {
+      "s": 75800,
+      "d": 4320,
+      "t": "Andressa? Eu e tu pagamos, né? Não é só"
+     },
+     {
+      "s": 78640,
+      "d": 2920,
+      "t": "lá o cofre público, é o dinheiro que a"
+     },
+     {
+      "s": 80120,
+      "d": 3360,
+      "t": "gente manda para o cofre público que"
+     },
+     {
+      "s": 81560,
+      "d": 4120,
+      "t": "paga a dívida pública."
+     },
+     {
+      "s": 83480,
+      "d": 4760,
+      "t": "E aí ele acredita que reduzir a taxa de"
+     }
+    ],
+    "segments": [
+     {
+      "s": 85680,
+      "d": 6520,
+      "t": "juro no que se chama de canetaço e"
+     },
+     {
+      "s": 88240,
+      "d": 6680,
+      "t": "manter ela tabelada numa faixa reduzida,"
+     },
+     {
+      "s": 92200,
+      "d": 3960,
+      "t": "isso poderia cortar a dívida pública do"
+     },
+     {
+      "s": 94920,
+      "d": 2440,
+      "t": "país."
+     },
+     {
+      "s": 96160,
+      "d": 4000,
+      "t": "Porém,"
+     },
+     {
+      "s": 97360,
+      "d": 5680,
+      "t": "isso é uma medida considerada artificial"
+     },
+     {
+      "s": 100160,
+      "d": 4760,
+      "t": "pelos economistas. Já foi ah adotada em"
+     },
+     {
+      "s": 103040,
+      "d": 3680,
+      "t": "outros países, mais recentemente até na"
+     },
+     {
+      "s": 104920,
+      "d": 4440,
+      "t": "Turquia, não deu certo."
+     },
+     {
+      "s": 106720,
+      "d": 6160,
+      "t": "Porque gera uma desconfiança do mercado"
+     },
+     {
+      "s": 109360,
+      "d": 5960,
+      "t": "como um todo, ah que o governo não vai"
+     },
+     {
+      "s": 112880,
+      "d": 5000,
+      "t": "cortar também o gasto. Pode manter o"
+     },
+     {
+      "s": 115320,
+      "d": 2840,
+      "t": "gasto elevado, talvez até aumentá-lo."
+     }
+    ],
+    "knownIdeas": [
+     "O falante sustenta que reduzir a dívida pública poderia começar por reduzir a taxa de juros.",
+     "O falante afirma que uma parte grande da dívida pública decorre dos juros altos pagos sobre ela.",
+     "A apresentadora lembra que André Lara Resende foi um dos criadores do Plano Real e da Lei de Responsabilidade Fiscal.",
+     "O falante afirma que a ausência de posição do governo sobre a dívida pública deixa espaço para especulações.",
+     "O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.",
+     "O falante sustenta que o juro alto é consequência da situação fiscal do país.",
+     "O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira.",
+     "A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.",
+     "A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Juro alto responde por parte grande da dívida\",\"quote\":\"uma parte muito grande da dívida pública, como a gente tem dito aqui no Gaúcha Atualidades, se deve ao juro alto\",\"paraphrase\":\"O falante afirma que uma parte muito grande da dívida pública se deve aos juros altos pagos sobre ela.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"},{\"id\":\"s_austeridade\",\"role\":\"echoes\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Canetaço para reduzir juros e a dívida\",\"quote\":\"reduzir a taxa de juro no que se chama de canetaço e manter ela tabelada numa faixa reduzida, isso poderia cortar a dívida pública do país\",\"paraphrase\":\"O falante relata que a proposta de reduzir os juros por decreto, mantendo-os numa faixa baixa, poderia cortar a dívida pública.\",\"kind\":\"forecast\",\"nodes\":[{\"id\":\"s_mmt\",\"role\":\"echoes\"},{\"id\":\"t_lararesende\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Economistas veem canetaço como artificial\",\"quote\":\"isso é uma medida considerada artificial pelos economistas. Já foi ah adotada em outros países, mais recentemente até na Turquia, não deu certo\",\"paraphrase\":\"O falante afirma que economistas consideram a medida artificial e que ela já foi tentada em outros países, como a Turquia, sem dar certo.\",\"kind\":\"fact\",\"nodes\":[{\"id\":\"s_novoconsenso\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Juros baixos por decreto geram desconfiança\",\"quote\":\"gera uma desconfiança do mercado como um todo, ah que o governo não vai cortar também o gasto. Pode manter o gasto elevado, talvez até aumentá-lo\",\"paraphrase\":\"O falante sustenta que reduzir juros por decreto gera desconfiança do mercado de que o governo não cortará gastos, podendo até aumentá-los.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_novoconsenso\",\"role\":\"relies_on\"},{\"id\":\"s_dominancia\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"Esse raciocínio segue a linha de que a dívida cresce quando os juros que incidem sobre ela são altos, uma lógica típica de quem vê a trajetória da dívida como o centro do problema.\",\"against\":\"s_novoconsenso\",\"counterpoint\":\"Quem defende o novo consenso responderia que os juros altos existem para combater a inflação, e que baixá-los na marra apenas desloca o problema para os preços.\"},{\"i\":1,\"context\":\"A proposta de reduzir juros por decreto é uma forma de atacar a dívida pela taxa de juros, e a ideia de que o Estado pode definir o preço do dinheiro aproxima-se da visão de quem enxerga a moeda como criação estatal.\",\"against\":\"s_novoconsenso\",\"counterpoint\":\"Para quem defende metas de inflação, juros fixados por decreto não se sustentam, porque o custo do dinheiro precisa refletir a inflação e as expectativas, e não uma decisão administrativa.\"},{\"i\":2,\"context\":\"A afirmação de que a medida é artificial e já fracassou em outros países reflete a visão de que a credibilidade das regras depende de instituições independentes e de contas em ordem.\",\"against\":\"s_mmt\",\"counterpoint\":\"Quem defende a MMT diria que o problema não é a medida em si, mas a falta de clareza sobre o limite real do gasto, e que o fracasso de outros países decorreu de outras causas.\"},{\"i\":3,\"context\":\"O argumento de que o mercado desconfia de juros baixos sem corte de gastos segue a lógica de que a credibilidade fiscal é condição para que a política monetária funcione, uma ideia próxima da dominância fiscal.\",\"against\":\"s_mmt\",\"counterpoint\":\"Quem defende a MMT responderia que um governo que emite a própria moeda não fica sem recursos, e que a preocupação com a reação do mercado ao gasto é exagerada.\"}]}",
+   "usage": {
+    "input_tokens": 1030,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1509,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.00099474,
+   "ms": 8991,
+   "firstCardMs": 8209
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 94920,
+      "d": 2440,
+      "t": "país."
+     },
+     {
+      "s": 96160,
+      "d": 4000,
+      "t": "Porém,"
+     },
+     {
+      "s": 97360,
+      "d": 5680,
+      "t": "isso é uma medida considerada artificial"
+     },
+     {
+      "s": 100160,
+      "d": 4760,
+      "t": "pelos economistas. Já foi ah adotada em"
+     },
+     {
+      "s": 103040,
+      "d": 3680,
+      "t": "outros países, mais recentemente até na"
+     },
+     {
+      "s": 104920,
+      "d": 4440,
+      "t": "Turquia, não deu certo."
+     },
+     {
+      "s": 106720,
+      "d": 6160,
+      "t": "Porque gera uma desconfiança do mercado"
+     },
+     {
+      "s": 109360,
+      "d": 5960,
+      "t": "como um todo, ah que o governo não vai"
+     },
+     {
+      "s": 112880,
+      "d": 5000,
+      "t": "cortar também o gasto. Pode manter o"
+     },
+     {
+      "s": 115320,
+      "d": 2840,
+      "t": "gasto elevado, talvez até aumentá-lo."
+     }
+    ],
+    "segments": [
+     {
+      "s": 117880,
+      "d": 2772,
+      "t": "E aí"
+     },
+     {
+      "s": 118160,
+      "d": 5852,
+      "t": "Até porque o governo fez uma série de"
+     },
+     {
+      "s": 120652,
+      "d": 6080,
+      "t": "promessas e de medidas"
+     },
+     {
+      "s": 124012,
+      "d": 5360,
+      "t": "às vésperas da eleição, todas elas com"
+     },
+     {
+      "s": 126732,
+      "d": 5600,
+      "t": "muito, muito reflexo fiscal."
+     },
+     {
+      "s": 129372,
+      "d": 5640,
+      "t": "Isso, com gastos maiores e abrindo mão"
+     },
+     {
+      "s": 132332,
+      "d": 5000,
+      "t": "de receita, as duas coisas, né?"
+     },
+     {
+      "s": 135012,
+      "d": 4680,
+      "t": "E com o governo com essa postura, qual é"
+     },
+     {
+      "s": 137332,
+      "d": 4240,
+      "t": "a credibilidade que tu tem de dizer para"
+     },
+     {
+      "s": 139692,
+      "d": 5240,
+      "t": "o mercado: \"Ó, nós vamos manter o juro"
+     },
+     {
+      "s": 141572,
+      "d": 5520,
+      "t": "mais baixo aqui, à força, mas confia na"
+     },
+     {
+      "s": 144932,
+      "d": 2600,
+      "t": "gente e não nos cobra um juro muito alto"
+     },
+     {
+      "s": 147092,
+      "d": 2200,
+      "t": "para emprestar\"?"
+     }
+    ],
+    "knownIdeas": [
+     "O falante sustenta que reduzir juros por decreto gera desconfiança do mercado de que o governo não cortará gastos, podendo até aumentá-los.",
+     "O falante afirma que economistas consideram a medida artificial e que ela já foi tentada em outros países, como a Turquia, sem dar certo.",
+     "O falante sustenta que reduzir a dívida pública poderia começar por reduzir a taxa de juros.",
+     "O falante afirma que uma parte grande da dívida pública decorre dos juros altos pagos sobre ela.",
+     "A apresentadora lembra que André Lara Resende foi um dos criadores do Plano Real e da Lei de Responsabilidade Fiscal.",
+     "O falante afirma que a ausência de posição do governo sobre a dívida pública deixa espaço para especulações.",
+     "O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.",
+     "O falante sustenta que o juro alto é consequência da situação fiscal do país.",
+     "O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira.",
+     "A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.",
+     "A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Promessas fiscais às vésperas da eleição\",\"quote\":\"o governo fez uma série de promessas e de medidas às vésperas da eleição, todas elas com muito, muito reflexo fiscal\",\"paraphrase\":\"O falante afirma que o governo fez promessas e medidas às vésperas da eleição, com forte impacto nas contas públicas.\",\"kind\":\"fact\",\"nodes\":[{\"id\":\"i_regras_fiscais\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Gastos maiores e menos receita\",\"quote\":\"com gastos maiores e abrindo mão de receita, as duas coisas\",\"paraphrase\":\"O falante sustenta que as medidas combinam gastos maiores com renúncia de receita, piorando a situação fiscal.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"i_regras_fiscais\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Credibilidade para segurar juros à força\",\"quote\":\"qual é a credibilidade que tu tem de dizer para o mercado nós vamos manter o juro mais baixo aqui à força\",\"paraphrase\":\"O falante questiona como o governo pode ter credibilidade para dizer ao mercado que manterá os juros baixos à força.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"},{\"id\":\"s_novoconsenso\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"A ideia de que promessas e gastos sem contrapartida pioram as contas liga-se à preocupação com a trajetória da dívida pública.\",\"against\":\"s_austeridade\",\"counterpoint\":\"Quem defende a austeridade diria que o problema é justamente o gasto crescente, e que cortá-lo restauraria a confiança.\"},{\"i\":1,\"context\":\"Gastos maiores somados a menos receita são exatamente o tipo de deterioração fiscal que, segundo essa linha, obriga o juro a subir.\",\"against\":\"s_austeridade\",\"counterpoint\":\"Quem defende a austeridade responderia que o ajuste deve vir pelo lado do gasto, não pelo aumento de receita ou pela renúncia de tributos.\"},{\"i\":2,\"context\":\"Sem uma âncora fiscal crível, o juro deixa de ser controlado apenas pelo banco central, o que é o cerne da dominância fiscal.\",\"against\":\"s_mmt\",\"counterpoint\":\"Quem vê a moeda própria como fonte de poder diria que um estado emissor não depende da confiança do mercado para sustentar a dívida em sua moeda.\"}]}",
+   "usage": {
+    "input_tokens": 1116,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 942,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.00071984,
+   "ms": 4634,
+   "firstCardMs": 3224
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 124012,
+      "d": 5360,
+      "t": "às vésperas da eleição, todas elas com"
+     },
+     {
+      "s": 126732,
+      "d": 5600,
+      "t": "muito, muito reflexo fiscal."
+     },
+     {
+      "s": 129372,
+      "d": 5640,
+      "t": "Isso, com gastos maiores e abrindo mão"
+     },
+     {
+      "s": 132332,
+      "d": 5000,
+      "t": "de receita, as duas coisas, né?"
+     },
+     {
+      "s": 135012,
+      "d": 4680,
+      "t": "E com o governo com essa postura, qual é"
+     },
+     {
+      "s": 137332,
+      "d": 4240,
+      "t": "a credibilidade que tu tem de dizer para"
+     },
+     {
+      "s": 139692,
+      "d": 5240,
+      "t": "o mercado: \"Ó, nós vamos manter o juro"
+     },
+     {
+      "s": 141572,
+      "d": 5520,
+      "t": "mais baixo aqui, à força, mas confia na"
+     },
+     {
+      "s": 144932,
+      "d": 2600,
+      "t": "gente e não nos cobra um juro muito alto"
+     },
+     {
+      "s": 147092,
+      "d": 2200,
+      "t": "para emprestar\"?"
+     }
+    ],
+    "segments": [
+     {
+      "s": 147532,
+      "d": 3680,
+      "t": "Essa garantia só e de um idiota."
+     },
+     {
+      "s": 149292,
+      "d": 4240,
+      "t": "Tu não consegue, assim, eu acho que tudo"
+     },
+     {
+      "s": 151212,
+      "d": 4440,
+      "t": "indica não se conseguiria essa confiança"
+     },
+     {
+      "s": 153532,
+      "d": 4440,
+      "t": "por parte do mercado financeiro. É, que"
+     },
+     {
+      "s": 155652,
+      "d": 3960,
+      "t": "que acontece? Tu acaba tendo que pagar"
+     },
+     {
+      "s": 157972,
+      "d": 2720,
+      "t": "mais juro, o governo"
+     },
+     {
+      "s": 159612,
+      "d": 6160,
+      "t": "tem que pagar mais juro para pegar"
+     },
+     {
+      "s": 160692,
+      "d": 5080,
+      "t": "dinheiro emprestado, acaba tendo que,"
+     },
+     {
+      "s": 166452,
+      "d": 4280,
+      "t": "de, que também de,"
+     },
+     {
+      "s": 168532,
+      "d": 3120,
+      "t": "de elevar, eleva a inflação, acaba tendo"
+     },
+     {
+      "s": 170732,
+      "d": 3160,
+      "t": "que,"
+     },
+     {
+      "s": 171652,
+      "d": 4600,
+      "t": "usar reservas internacionais para tentar"
+     },
+     {
+      "s": 173892,
+      "d": 3920,
+      "t": "segurar o dólar, porque nós temos uma"
+     },
+     {
+      "s": 176252,
+      "d": 3320,
+      "t": "alta do dólar como reflexo nessas"
+     }
+    ],
+    "knownIdeas": [
+     "O falante questiona como o governo pode ter credibilidade para dizer ao mercado que manterá os juros baixos à força.",
+     "O falante sustenta que as medidas combinam gastos maiores com renúncia de receita, piorando a situação fiscal.",
+     "O falante afirma que o governo fez promessas e medidas às vésperas da eleição, com forte impacto nas contas públicas.",
+     "O falante sustenta que reduzir juros por decreto gera desconfiança do mercado de que o governo não cortará gastos, podendo até aumentá-los.",
+     "O falante afirma que economistas consideram a medida artificial e que ela já foi tentada em outros países, como a Turquia, sem dar certo.",
+     "O falante sustenta que reduzir a dívida pública poderia começar por reduzir a taxa de juros.",
+     "O falante afirma que uma parte grande da dívida pública decorre dos juros altos pagos sobre ela.",
+     "A apresentadora lembra que André Lara Resende foi um dos criadores do Plano Real e da Lei de Responsabilidade Fiscal.",
+     "O falante afirma que a ausência de posição do governo sobre a dívida pública deixa espaço para especulações.",
+     "O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.",
+     "O falante sustenta que o juro alto é consequência da situação fiscal do país.",
+     "O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira.",
+     "A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.",
+     "A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Garantia de juro baixo à força não tem credibilidade\",\"quote\":\"Essa garantia só e de um idiota. Tu não consegue, assim, eu acho que tudo indica não se conseguiria essa confiança por parte do mercado financeiro\",\"paraphrase\":\"O falante afirma que o mercado não confiaria numa promessa do governo de manter os juros baixos à força, e que isso faria o governo pagar mais juros.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_novoconsenso\",\"role\":\"relies_on\"},{\"id\":\"s_dominancia\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Juro mais alto eleva a inflação e pressiona o dólar\",\"quote\":\"o governo tem que pagar mais juro para pegar dinheiro emprestado, acaba tendo que elevar, eleva a inflação, acaba tendo que usar reservas internacionais para tentar segurar o dólar\",\"paraphrase\":\"O falante sustenta que, sem credibilidade, o governo paga mais juros, o que eleva a inflação e obriga a usar reservas internacionais para segurar o dólar.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"},{\"id\":\"s_monetarismo\",\"role\":\"echoes\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"A ideia de que uma promessa de juro baixo sem ajuste fiscal não convence o mercado segue a lógica de que a credibilidade fiscal sustenta a política monetária, como na dominância fiscal.\",\"against\":\"s_mmt\",\"counterpoint\":\"Quem vê a moeda como própria do Estado diria que o governo que emite a própria moeda não depende de convencer o mercado para manter os juros baixos, e que o limite real é a inflação.\"},{\"i\":1,\"context\":\"A cadeia de juros altos levando a mais inflação e pressão sobre o câmbio é o mecanismo típico da dominância fiscal, em que a dívida alta enfraquece o controle monetário.\",\"against\":\"s_mmt\",\"counterpoint\":\"Para essa visão, a dívida em moeda própria não força a inflação automaticamente; o que limita o gasto é a capacidade produtiva e a inflação, não a confiança dos credores.\"}]}",
+   "usage": {
+    "input_tokens": 1296,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 817,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.00067534,
+   "ms": 4493,
+   "firstCardMs": 3694
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 155652,
+      "d": 3960,
+      "t": "que acontece? Tu acaba tendo que pagar"
+     },
+     {
+      "s": 157972,
+      "d": 2720,
+      "t": "mais juro, o governo"
+     },
+     {
+      "s": 159612,
+      "d": 6160,
+      "t": "tem que pagar mais juro para pegar"
+     },
+     {
+      "s": 160692,
+      "d": 5080,
+      "t": "dinheiro emprestado, acaba tendo que,"
+     },
+     {
+      "s": 166452,
+      "d": 4280,
+      "t": "de, que também de,"
+     },
+     {
+      "s": 168532,
+      "d": 3120,
+      "t": "de elevar, eleva a inflação, acaba tendo"
+     },
+     {
+      "s": 170732,
+      "d": 3160,
+      "t": "que,"
+     },
+     {
+      "s": 171652,
+      "d": 4600,
+      "t": "usar reservas internacionais para tentar"
+     },
+     {
+      "s": 173892,
+      "d": 3920,
+      "t": "segurar o dólar, porque nós temos uma"
+     },
+     {
+      "s": 176252,
+      "d": 3320,
+      "t": "alta do dólar como reflexo nessas"
+     }
+    ],
+    "segments": [
+     {
+      "s": 177812,
+      "d": 3880,
+      "t": "situações."
+     },
+     {
+      "s": 179572,
+      "d": 5480,
+      "t": "E aí tu tem o efeito rebote, que é tu"
+     },
+     {
+      "s": 181692,
+      "d": 5040,
+      "t": "ter uma inflação e exigir que, daqui a"
+     },
+     {
+      "s": 185052,
+      "d": 3040,
+      "t": "pouco tu diga: \"Ó, não deu para segurar"
+     },
+     {
+      "s": 186732,
+      "d": 3080,
+      "t": "o juro, vamos ter que aumentar o juro de"
+     },
+     {
+      "s": 188092,
+      "d": 3080,
+      "t": "novo\" e o juro volta bem maior do que"
+     },
+     {
+      "s": 189812,
+      "d": 3880,
+      "t": "estava antes."
+     },
+     {
+      "s": 191172,
+      "d": 4160,
+      "t": "Este é um efeito rebote que é um risco"
+     },
+     {
+      "s": 193692,
+      "d": 3200,
+      "t": "de implementar essa política."
+     },
+     {
+      "s": 195332,
+      "d": 2800,
+      "t": "arrumado as contas."
+     },
+     {
+      "s": 196892,
+      "d": 4560,
+      "t": "Então essa é a discussão que surgiu no"
+     },
+     {
+      "s": 198132,
+      "d": 5320,
+      "t": "final de semana. O, a ex-ministra do"
+     },
+     {
+      "s": 201452,
+      "d": 3840,
+      "t": "governo Lula e ex-presidente do PT,"
+     },
+     {
+      "s": 203452,
+      "d": 3120,
+      "t": "Gleisi Hoffmann, elogiou André Lara"
+     },
+     {
+      "s": 205292,
+      "d": 2840,
+      "t": "Resende."
+     }
+    ],
+    "knownIdeas": [
+     "O falante sustenta que, sem credibilidade, o governo paga mais juros, o que eleva a inflação e obriga a usar reservas internacionais para segurar o dólar.",
+     "O falante afirma que o mercado não confiaria numa promessa do governo de manter os juros baixos à força, e que isso faria o governo pagar mais juros.",
+     "O falante questiona como o governo pode ter credibilidade para dizer ao mercado que manterá os juros baixos à força.",
+     "O falante sustenta que as medidas combinam gastos maiores com renúncia de receita, piorando a situação fiscal.",
+     "O falante afirma que o governo fez promessas e medidas às vésperas da eleição, com forte impacto nas contas públicas.",
+     "O falante sustenta que reduzir juros por decreto gera desconfiança do mercado de que o governo não cortará gastos, podendo até aumentá-los.",
+     "O falante afirma que economistas consideram a medida artificial e que ela já foi tentada em outros países, como a Turquia, sem dar certo.",
+     "O falante sustenta que reduzir a dívida pública poderia começar por reduzir a taxa de juros.",
+     "O falante afirma que uma parte grande da dívida pública decorre dos juros altos pagos sobre ela.",
+     "A apresentadora lembra que André Lara Resende foi um dos criadores do Plano Real e da Lei de Responsabilidade Fiscal.",
+     "O falante afirma que a ausência de posição do governo sobre a dívida pública deixa espaço para especulações.",
+     "O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.",
+     "O falante sustenta que o juro alto é consequência da situação fiscal do país.",
+     "O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira.",
+     "A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.",
+     "A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Juro mais alto eleva a inflação e pressiona o dólar\",\"quote\":\"tem que pagar mais juro para pegar dinheiro emprestado, acaba tendo que, de, que também de, de elevar, eleva a inflação\",\"paraphrase\":\"O falante afirma que, sem credibilidade, o governo paga mais juros para se financiar, o que eleva a inflação e obriga a usar reservas para segurar o dólar.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"},{\"id\":\"s_austeridade\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Juro volta maior após tentativa de segurá-lo\",\"quote\":\"e aí tu tem o efeito rebote, que é tu ter uma inflação e exigir que, daqui a pouco tu diga\",\"paraphrase\":\"O falante sustenta que tentar segurar os juros à força pode gerar inflação e obrigar a elevá-los de novo, em patamar ainda maior.\",\"kind\":\"forecast\",\"nodes\":[{\"id\":\"s_novoconsenso\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Ex-ministra elogia proposta de Lara Resende\",\"quote\":\"a ex-ministra do governo Lula e ex-presidente do PT, Gleisi Hoffmann, elogiou André Lara Resende\",\"paraphrase\":\"A apresentadora informa que uma ex-ministra do governo Lula elogiou a proposta de André Lara Resende sobre os juros.\",\"kind\":\"fact\",\"nodes\":[{\"id\":\"t_lararesende\",\"role\":\"echoes\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"O argumento de que dívida e juros altos se realimentam e de que o juro é consequência da situação fiscal lembra a dominância fiscal: sem âncora fiscal, a política de juros perde força.\",\"against\":\"s_mmt\",\"counterpoint\":\"A visão da MMT responderia que um governo que emite a própria moeda não fica sem ela, e que o limite real é a inflação, não a solvência, então a dívida alta não obriga a elevar juros do jeito descrito.\"},{\"i\":1,\"context\":\"A ideia de que o juro volta maior depois de uma tentativa de corte por decreto segue a lógica de que expectativas desancoradas encarecem o controle da inflação, típica do novo consenso.\",\"against\":\"s_mmt\",\"counterpoint\":\"Quem defende a MMT diria que a inflação depende da capacidade produtiva e do gasto, não de expectativas desancoradas pelo banco central, e que juros não são o instrumento certo para isso.\"},{\"i\":2,\"context\":\"O caso mostra a proposta de Lara Resende sendo lida como crítica ao consenso dos juros altos, com apoio de figuras da esquerda política.\",\"against\":\"s_novoconsenso\",\"counterpoint\":\"Defensores do novo consenso responderiam que cortar juros sem a inflação ceder desancora as expectativas, e que o apoio político à proposta não muda esse risco técnico.\"}]}",
+   "usage": {
+    "input_tokens": 1404,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1097,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.0008261400000000002,
+   "ms": 5463,
+   "firstCardMs": 4786
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 188092,
+      "d": 3080,
+      "t": "novo\" e o juro volta bem maior do que"
+     },
+     {
+      "s": 189812,
+      "d": 3880,
+      "t": "estava antes."
+     },
+     {
+      "s": 191172,
+      "d": 4160,
+      "t": "Este é um efeito rebote que é um risco"
+     },
+     {
+      "s": 193692,
+      "d": 3200,
+      "t": "de implementar essa política."
+     },
+     {
+      "s": 195332,
+      "d": 2800,
+      "t": "arrumado as contas."
+     },
+     {
+      "s": 196892,
+      "d": 4560,
+      "t": "Então essa é a discussão que surgiu no"
+     },
+     {
+      "s": 198132,
+      "d": 5320,
+      "t": "final de semana. O, a ex-ministra do"
+     },
+     {
+      "s": 201452,
+      "d": 3840,
+      "t": "governo Lula e ex-presidente do PT,"
+     },
+     {
+      "s": 203452,
+      "d": 3120,
+      "t": "Gleisi Hoffmann, elogiou André Lara"
+     },
+     {
+      "s": 205292,
+      "d": 2840,
+      "t": "Resende."
+     }
+    ],
+    "segments": [
+     {
+      "s": 206572,
+      "d": 3800,
+      "t": "Aí isso já colocou mais lenha na"
+     },
+     {
+      "s": 208132,
+      "d": 5920,
+      "t": "fogueira, né? Porque ela é de uma ala"
+     },
+     {
+      "s": 210372,
+      "d": 6960,
+      "t": "política muito forte que tem uma crítica"
+     },
+     {
+      "s": 214052,
+      "d": 6160,
+      "t": "fortíssima à, à preocupação fiscal,"
+     },
+     {
+      "s": 217332,
+      "d": 4060,
+      "t": "disse inclusive que essa proposta de,"
+     },
+     {
+      "s": 220212,
+      "d": 1680,
+      "t": "de Lara Resende,"
+     },
+     {
+      "s": 221392,
+      "d": 3140,
+      "t": "música"
+     },
+     {
+      "s": 221892,
+      "d": 5480,
+      "t": "acaba, né? Atacando a ofensiva"
+     },
+     {
+      "s": 224532,
+      "d": 5160,
+      "t": "terrorista dos rentistas."
+     },
+     {
+      "s": 227372,
+      "d": 5320,
+      "t": "É, é um discurso, tá? Bem comum que se"
+     },
+     {
+      "s": 229692,
+      "d": 4520,
+      "t": "tem neste tipo de, de debate. Por outro"
+     },
+     {
+      "s": 232692,
+      "d": 3560,
+      "t": "lado, o ministro da Fazenda, Dario"
+     },
+     {
+      "s": 234212,
+      "d": 3600,
+      "t": "Durigan, tentou, né? Apagar um pouco"
+     },
+     {
+      "s": 236252,
+      "d": 2920,
+      "t": "esse incêndio, que é o que ele que ele"
+     }
+    ],
+    "knownIdeas": [
+     "O falante sustenta que tentar segurar os juros à força pode gerar inflação e obrigar a elevá-los de novo, em patamar ainda maior.",
+     "O falante sustenta que, sem credibilidade, o governo paga mais juros, o que eleva a inflação e obriga a usar reservas internacionais para segurar o dólar.",
+     "O falante afirma que o mercado não confiaria numa promessa do governo de manter os juros baixos à força, e que isso faria o governo pagar mais juros.",
+     "O falante questiona como o governo pode ter credibilidade para dizer ao mercado que manterá os juros baixos à força.",
+     "O falante sustenta que as medidas combinam gastos maiores com renúncia de receita, piorando a situação fiscal.",
+     "O falante afirma que o governo fez promessas e medidas às vésperas da eleição, com forte impacto nas contas públicas.",
+     "O falante sustenta que reduzir juros por decreto gera desconfiança do mercado de que o governo não cortará gastos, podendo até aumentá-los.",
+     "O falante afirma que economistas consideram a medida artificial e que ela já foi tentada em outros países, como a Turquia, sem dar certo.",
+     "O falante sustenta que reduzir a dívida pública poderia começar por reduzir a taxa de juros.",
+     "O falante afirma que uma parte grande da dívida pública decorre dos juros altos pagos sobre ela.",
+     "A apresentadora lembra que André Lara Resende foi um dos criadores do Plano Real e da Lei de Responsabilidade Fiscal.",
+     "O falante afirma que a ausência de posição do governo sobre a dívida pública deixa espaço para especulações.",
+     "O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.",
+     "O falante sustenta que o juro alto é consequência da situação fiscal do país.",
+     "O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira.",
+     "A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.",
+     "A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Gleisi elogia proposta de Lara Resende\",\"quote\":\"Gleisi Hoffmann, elogiou André Lara Resende\",\"paraphrase\":\"O falante relata que uma ex-ministra de uma ala política forte elogiou a proposta de André Lara Resende.\",\"kind\":\"fact\",\"nodes\":[{\"id\":\"t_lararesende\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Proposta contra os rentistas gera polêmica\",\"quote\":\"disse inclusive que essa proposta de, de Lara Resende, acaba, né? Atacando a ofensiva terrorista dos rentistas\",\"paraphrase\":\"O falante relata que a proposta de Lara Resende foi apresentada como um ataque aos rentistas, o que intensificou o debate político.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"p_desenvolvimentismo\",\"role\":\"echoes\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"A proposta de Lara Resende de reduzir juros e rever a dívida parte da linha dele, que associa a inflação inercial e a dívida pública à taxa de juros alta.\",\"against\":null,\"counterpoint\":\"\"},{\"i\":1,\"context\":\"A crítica aos juros altos como fator que trava o crescimento aparece na mesma linha do desenvolvimentismo, que vê a política de juros como instrumento de desenvolvimento.\",\"against\":\"s_novoconsenso\",\"counterpoint\":\"Quem defende o regime de metas responderia que juros baixos forçados por decreto desancoram as expectativas e acabam exigindo juros ainda maiores depois.\"}]}",
+   "usage": {
+    "input_tokens": 1447,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 592,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.0005779400000000001,
+   "ms": 3760,
+   "firstCardMs": 3735
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 217332,
+      "d": 4060,
+      "t": "disse inclusive que essa proposta de,"
+     },
+     {
+      "s": 220212,
+      "d": 1680,
+      "t": "de Lara Resende,"
+     },
+     {
+      "s": 221392,
+      "d": 3140,
+      "t": "música"
+     },
+     {
+      "s": 221892,
+      "d": 5480,
+      "t": "acaba, né? Atacando a ofensiva"
+     },
+     {
+      "s": 224532,
+      "d": 5160,
+      "t": "terrorista dos rentistas."
+     },
+     {
+      "s": 227372,
+      "d": 5320,
+      "t": "É, é um discurso, tá? Bem comum que se"
+     },
+     {
+      "s": 229692,
+      "d": 4520,
+      "t": "tem neste tipo de, de debate. Por outro"
+     },
+     {
+      "s": 232692,
+      "d": 3560,
+      "t": "lado, o ministro da Fazenda, Dario"
+     },
+     {
+      "s": 234212,
+      "d": 3600,
+      "t": "Durigan, tentou, né? Apagar um pouco"
+     },
+     {
+      "s": 236252,
+      "d": 2920,
+      "t": "esse incêndio, que é o que ele que ele"
+     }
+    ],
+    "segments": [
+     {
+      "s": 237812,
+      "d": 3440,
+      "t": "tem feito desde o segundo turno da"
+     },
+     {
+      "s": 239172,
+      "d": 4362,
+      "t": "eleição e disse que não tinha encontro"
+     },
+     {
+      "s": 241252,
+      "d": 5282,
+      "t": "marcado, Andressa, e que não está se"
+     },
+     {
+      "s": 243534,
+      "d": 4680,
+      "t": "cogitando tabelamento de taxa de juro."
+     },
+     {
+      "s": 246534,
+      "d": 4800,
+      "t": "Mas o que o mercado precisa é uma"
+     },
+     {
+      "s": 248214,
+      "d": 6520,
+      "t": "posição do presidente Lula, não dos seus"
+     },
+     {
+      "s": 251334,
+      "d": 4960,
+      "t": "ministros, não dos seus aliados, não de"
+     },
+     {
+      "s": 254734,
+      "d": 4040,
+      "t": "ninguém da equipe dele. O presidente"
+     },
+     {
+      "s": 256294,
+      "d": 4440,
+      "t": "Lula precisa falar claramente para que"
+     },
+     {
+      "s": 258774,
+      "d": 4080,
+      "t": "se entenda qual vai ser a decisão dele,"
+     },
+     {
+      "s": 260734,
+      "d": 3600,
+      "t": "porque independentemente dele colocar"
+     },
+     {
+      "s": 262854,
+      "d": 3840,
+      "t": "Rafael Fonteles como ministro da"
+     },
+     {
+      "s": 264334,
+      "d": 3800,
+      "t": "Fazenda, governador eleito do Piauí,"
+     }
+    ],
+    "knownIdeas": [
+     "O falante relata que a proposta de Lara Resende foi apresentada como um ataque aos rentistas, o que intensificou o debate político.",
+     "O falante sustenta que tentar segurar os juros à força pode gerar inflação e obrigar a elevá-los de novo, em patamar ainda maior.",
+     "O falante sustenta que, sem credibilidade, o governo paga mais juros, o que eleva a inflação e obriga a usar reservas internacionais para segurar o dólar.",
+     "O falante afirma que o mercado não confiaria numa promessa do governo de manter os juros baixos à força, e que isso faria o governo pagar mais juros.",
+     "O falante questiona como o governo pode ter credibilidade para dizer ao mercado que manterá os juros baixos à força.",
+     "O falante sustenta que as medidas combinam gastos maiores com renúncia de receita, piorando a situação fiscal.",
+     "O falante afirma que o governo fez promessas e medidas às vésperas da eleição, com forte impacto nas contas públicas.",
+     "O falante sustenta que reduzir juros por decreto gera desconfiança do mercado de que o governo não cortará gastos, podendo até aumentá-los.",
+     "O falante afirma que economistas consideram a medida artificial e que ela já foi tentada em outros países, como a Turquia, sem dar certo.",
+     "O falante sustenta que reduzir a dívida pública poderia começar por reduzir a taxa de juros.",
+     "O falante afirma que uma parte grande da dívida pública decorre dos juros altos pagos sobre ela.",
+     "A apresentadora lembra que André Lara Resende foi um dos criadores do Plano Real e da Lei de Responsabilidade Fiscal.",
+     "O falante afirma que a ausência de posição do governo sobre a dívida pública deixa espaço para especulações.",
+     "O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.",
+     "O falante sustenta que o juro alto é consequência da situação fiscal do país.",
+     "O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira.",
+     "A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.",
+     "A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Governo deve sinalizar posição sobre juros\",\"quote\":\"O presidente Lula precisa falar claramente para que se entenda qual vai ser a decisão dele\",\"paraphrase\":\"O falante afirma que o mercado precisa de uma posição clara do presidente sobre a decisão de juros, não de ministros ou aliados.\",\"kind\":\"forecast\",\"nodes\":[{\"id\":\"i_presidencialismo_coalizao\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Tabelar juros não está em cogitação\",\"quote\":\"não está se cogitando tabelamento de taxa de juro\",\"paraphrase\":\"O falante relata que o ministro da Fazenda afirmou que não se cogita tabelar a taxa de juros.\",\"kind\":\"fact\",\"nodes\":[{\"id\":\"s_novoconsenso\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"Este ponto depende da ideia de que a credibilidade das decisões de juros vem da clareza das instituições e de quem as decide, e não de anúncios informais.\",\"against\":\"p_soberania_monetaria\",\"counterpoint\":\"Quem vê a moeda como criação do Estado tende a achar que a decisão sobre juros cabe ao governo eleito, e que exigir sinal do presidente é natural nesse arranjo.\"},{\"i\":1,\"context\":\"A regra de que o banco central deve manter a inflação na meta, sem tabelar juros, é o núcleo do novo consenso sobre a política monetária.\",\"against\":\"s_mmt\",\"counterpoint\":\"Quem segue a MMT acha que o juro é apenas uma escolha de política e que o governo pode fixá-lo, então a recusa em tabelar a taxa é vista como uma escolha, não uma necessidade.\"}]}",
+   "usage": {
+    "input_tokens": 1495,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 645,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.00060924,
+   "ms": 3565,
+   "firstCardMs": 2782
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 243534,
+      "d": 4680,
+      "t": "cogitando tabelamento de taxa de juro."
+     },
+     {
+      "s": 246534,
+      "d": 4800,
+      "t": "Mas o que o mercado precisa é uma"
+     },
+     {
+      "s": 248214,
+      "d": 6520,
+      "t": "posição do presidente Lula, não dos seus"
+     },
+     {
+      "s": 251334,
+      "d": 4960,
+      "t": "ministros, não dos seus aliados, não de"
+     },
+     {
+      "s": 254734,
+      "d": 4040,
+      "t": "ninguém da equipe dele. O presidente"
+     },
+     {
+      "s": 256294,
+      "d": 4440,
+      "t": "Lula precisa falar claramente para que"
+     },
+     {
+      "s": 258774,
+      "d": 4080,
+      "t": "se entenda qual vai ser a decisão dele,"
+     },
+     {
+      "s": 260734,
+      "d": 3600,
+      "t": "porque independentemente dele colocar"
+     },
+     {
+      "s": 262854,
+      "d": 3840,
+      "t": "Rafael Fonteles como ministro da"
+     },
+     {
+      "s": 264334,
+      "d": 3800,
+      "t": "Fazenda, governador eleito do Piauí,"
+     }
+    ],
+    "segments": [
+     {
+      "s": 266694,
+      "d": 3880,
+      "t": "Geraldo Alckmin como ministro da"
+     },
+     {
+      "s": 268134,
+      "d": 4440,
+      "t": "Fazenda, o vice-presidente, se Lula não"
+     },
+     {
+      "s": 270574,
+      "d": 2400,
+      "t": "respaldar estes nomes"
+     },
+     {
+      "s": 272574,
+      "d": 2320,
+      "t": "Uhum."
+     },
+     {
+      "s": 272974,
+      "d": 4600,
+      "t": "para que se tenha exatamente uma ideia"
+     },
+     {
+      "s": 274894,
+      "d": 4680,
+      "t": "do que vai ser feito na área fiscal, o"
+     },
+     {
+      "s": 277574,
+      "d": 4240,
+      "t": "mercado financeiro não vai comprar só o"
+     },
+     {
+      "s": 279574,
+      "d": 4000,
+      "t": "anúncio, tá? E"
+     },
+     {
+      "s": 281814,
+      "d": 3920,
+      "t": "não tem que agradar a Faria Lima, não é"
+     },
+     {
+      "s": 283574,
+      "d": 3720,
+      "t": "esse, não é essa questão. A questão é"
+     },
+     {
+      "s": 285734,
+      "d": 3240,
+      "t": "que tu não pode obrigar o investidor a"
+     },
+     {
+      "s": 287294,
+      "d": 3560,
+      "t": "confiar em ti, tu precisa"
+     },
+     {
+      "s": 288974,
+      "d": 3840,
+      "t": "conquistar essa confiança. Se ele não"
+     },
+     {
+      "s": 290854,
+      "d": 4040,
+      "t": "confia em ti, tu tem esse impacto de"
+     },
+     {
+      "s": 292814,
+      "d": 4280,
+      "t": "inflação, tu tem o impacto dólar e tu"
+     },
+     {
+      "s": 294894,
+      "d": 4880,
+      "t": "não consegue ajeitar as contas públicas."
+     }
+    ],
+    "knownIdeas": [
+     "O falante relata que o ministro da Fazenda afirmou que não se cogita tabelar a taxa de juros.",
+     "O falante afirma que o mercado precisa de uma posição clara do presidente sobre a decisão de juros, não de ministros ou aliados.",
+     "O falante relata que a proposta de Lara Resende foi apresentada como um ataque aos rentistas, o que intensificou o debate político.",
+     "O falante sustenta que tentar segurar os juros à força pode gerar inflação e obrigar a elevá-los de novo, em patamar ainda maior.",
+     "O falante sustenta que, sem credibilidade, o governo paga mais juros, o que eleva a inflação e obriga a usar reservas internacionais para segurar o dólar.",
+     "O falante afirma que o mercado não confiaria numa promessa do governo de manter os juros baixos à força, e que isso faria o governo pagar mais juros.",
+     "O falante questiona como o governo pode ter credibilidade para dizer ao mercado que manterá os juros baixos à força.",
+     "O falante sustenta que as medidas combinam gastos maiores com renúncia de receita, piorando a situação fiscal.",
+     "O falante afirma que o governo fez promessas e medidas às vésperas da eleição, com forte impacto nas contas públicas.",
+     "O falante sustenta que reduzir juros por decreto gera desconfiança do mercado de que o governo não cortará gastos, podendo até aumentá-los.",
+     "O falante afirma que economistas consideram a medida artificial e que ela já foi tentada em outros países, como a Turquia, sem dar certo.",
+     "O falante sustenta que reduzir a dívida pública poderia começar por reduzir a taxa de juros.",
+     "O falante afirma que uma parte grande da dívida pública decorre dos juros altos pagos sobre ela.",
+     "A apresentadora lembra que André Lara Resende foi um dos criadores do Plano Real e da Lei de Responsabilidade Fiscal.",
+     "O falante afirma que a ausência de posição do governo sobre a dívida pública deixa espaço para especulações.",
+     "O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.",
+     "O falante sustenta que o juro alto é consequência da situação fiscal do país.",
+     "O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira.",
+     "A apresentadora informa que o Comitê de Política Monetária do Banco Central se reúne esta semana para decidir a taxa Selic.",
+     "A apresentadora afirma que a situação fiscal do país é o pano de fundo da reunião do Banco Central desta semana sobre a taxa Selic."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Presidente precisa sinalizar a decisão fiscal\",\"quote\":\"o presidente Lula precisa falar claramente para que se entenda qual vai ser a decisão dele\",\"paraphrase\":\"O falante afirma que o mercado precisa de uma posição clara do presidente sobre a política fiscal, e não de ministros ou aliados.\",\"kind\":\"forecast\",\"nodes\":[{\"id\":\"i_regras_fiscais\",\"role\":\"relies_on\"},{\"id\":\"s_dominancia\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Tabelar juros não ganha credibilidade\",\"quote\":\"não tem que agradar a Faria Lima não é esse não é essa questão a questão é que tu não pode obrigar o investidor a confiar em ti\",\"paraphrase\":\"O falante sustenta que o mercado não pode ser obrigado a confiar no governo, e que essa confiança precisa ser conquistada.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_novoconsenso\",\"role\":\"relies_on\"},{\"id\":\"s_dominancia\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null},{\"headline\":\"Falta de confiança eleva inflação e dólar\",\"quote\":\"Se ele não confia em ti tu tem esse impacto de inflação tu tem o impacto dólar e tu não consegue ajeitar as contas públicas\",\"paraphrase\":\"O falante afirma que, sem confiança do mercado, o governo sofre pressão sobre inflação e dólar e não consegue ajustar as contas públicas.\",\"kind\":\"theory\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"},{\"id\":\"s_novoconsenso\",\"role\":\"relies_on\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"A ideia de que a política fiscal precisa ser crível e ter um responsável claro aparece como condição para que os juros e a inflação respondam. Isso segue a lógica de que as contas públicas ancoram as expectativas.\",\"against\":\"s_mmt\",\"counterpoint\":\"A visão de MMT diria que o governo que emite a própria moeda não depende da confiança do investidor para financiar gastos, e que o limite real é a inflação.\"},{\"i\":1,\"context\":\"O argumento de que o mercado precisa ser convencido, e não apenas comprar um anúncio, reflete a visão de que a credibilidade de uma política econômica depende de regras e expectativas ancoradas.\",\"against\":\"s_mmt\",\"counterpoint\":\"Para a MMT, a credibilidade relevante vem da capacidade produtiva e do controle da inflação, não de agradar investidores, então medidas de juros não precisam de aprovação do mercado.\"},{\"i\":2,\"context\":\"A ligação entre desconfiança, inflação, câmbio e dificuldade fiscal segue a lógica de que, sem âncora fiscal crível, a política monetária perde eficácia e a dívida pressiona os preços.\",\"against\":\"s_mmt\",\"counterpoint\":\"Quem defende a MMT diria que dívida na própria moeda não obriga o governo a ajustar contas para não quebrar, e que a inflação, não a confiança do mercado, é o verdadeiro limite.\"}]}",
+   "usage": {
+    "input_tokens": 1650,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1136,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.00087024,
+   "ms": 5141,
+   "firstCardMs": 4362
+  },
+  {
+   "input": {
+    "title": "Giane Guerra analisa proposta de ANDRÉ LARA RESENDE para reduzir juros Gaúcha Atualidade",
+    "lang": "pt",
+    "source": "captions",
+    "context": [
+     {
+      "s": 277574,
+      "d": 4240,
+      "t": "mercado financeiro não vai comprar só o"
+     },
+     {
+      "s": 279574,
+      "d": 4000,
+      "t": "anúncio, tá? E"
+     },
+     {
+      "s": 281814,
+      "d": 3920,
+      "t": "não tem que agradar a Faria Lima, não é"
+     },
+     {
+      "s": 283574,
+      "d": 3720,
+      "t": "esse, não é essa questão. A questão é"
+     },
+     {
+      "s": 285734,
+      "d": 3240,
+      "t": "que tu não pode obrigar o investidor a"
+     },
+     {
+      "s": 287294,
+      "d": 3560,
+      "t": "confiar em ti, tu precisa"
+     },
+     {
+      "s": 288974,
+      "d": 3840,
+      "t": "conquistar essa confiança. Se ele não"
+     },
+     {
+      "s": 290854,
+      "d": 4040,
+      "t": "confia em ti, tu tem esse impacto de"
+     },
+     {
+      "s": 292814,
+      "d": 4280,
+      "t": "inflação, tu tem o impacto dólar e tu"
+     },
+     {
+      "s": 294894,
+      "d": 4880,
+      "t": "não consegue ajeitar as contas públicas."
+     }
+    ],
+    "segments": [
+     {
+      "s": 297094,
+      "d": 4560,
+      "t": "Tem que ter sinalizações claras do"
+     },
+     {
+      "s": 299774,
+      "d": 5800,
+      "t": "presidente da República a respeito do"
+     },
+     {
+      "s": 301654,
+      "d": 3920,
+      "t": "que fará com as contas públicas."
+     }
+    ],
+    "knownIdeas": [
+     "O falante afirma que, sem confiança do mercado, o governo sofre pressão sobre inflação e dólar e não consegue ajustar as contas públicas.",
+     "O falante sustenta que o mercado não pode ser obrigado a confiar no governo, e que essa confiança precisa ser conquistada.",
+     "O falante relata que o ministro da Fazenda afirmou que não se cogita tabelar a taxa de juros.",
+     "O falante afirma que o mercado precisa de uma posição clara do presidente sobre a decisão de juros, não de ministros ou aliados.",
+     "O falante relata que a proposta de Lara Resende foi apresentada como um ataque aos rentistas, o que intensificou o debate político.",
+     "O falante sustenta que tentar segurar os juros à força pode gerar inflação e obrigar a elevá-los de novo, em patamar ainda maior.",
+     "O falante sustenta que, sem credibilidade, o governo paga mais juros, o que eleva a inflação e obriga a usar reservas internacionais para segurar o dólar.",
+     "O falante afirma que o mercado não confiaria numa promessa do governo de manter os juros baixos à força, e que isso faria o governo pagar mais juros.",
+     "O falante questiona como o governo pode ter credibilidade para dizer ao mercado que manterá os juros baixos à força.",
+     "O falante sustenta que as medidas combinam gastos maiores com renúncia de receita, piorando a situação fiscal.",
+     "O falante afirma que o governo fez promessas e medidas às vésperas da eleição, com forte impacto nas contas públicas.",
+     "O falante sustenta que reduzir juros por decreto gera desconfiança do mercado de que o governo não cortará gastos, podendo até aumentá-los.",
+     "O falante afirma que economistas consideram a medida artificial e que ela já foi tentada em outros países, como a Turquia, sem dar certo.",
+     "O falante sustenta que reduzir a dívida pública poderia começar por reduzir a taxa de juros.",
+     "O falante afirma que uma parte grande da dívida pública decorre dos juros altos pagos sobre ela.",
+     "A apresentadora lembra que André Lara Resende foi um dos criadores do Plano Real e da Lei de Responsabilidade Fiscal.",
+     "O falante afirma que a ausência de posição do governo sobre a dívida pública deixa espaço para especulações.",
+     "O falante defende que o Copom se reúna já com algum sinal do presidente da República sobre a política fiscal.",
+     "O falante sustenta que o juro alto é consequência da situação fiscal do país.",
+     "O falante afirma que a taxa de juros é hoje o principal problema da economia brasileira."
+    ]
+   },
+   "text": "{\"units\":[{\"headline\":\"Presidente deve sinalizar as contas públicas\",\"quote\":\"Tem que ter sinalizações claras do presidente da República a respeito do que fará com as contas públicas\",\"paraphrase\":\"O falante afirma que o mercado precisa de sinalizações claras do presidente sobre o que fará com as contas públicas.\",\"kind\":\"forecast\",\"nodes\":[{\"id\":\"s_dominancia\",\"role\":\"relies_on\"},{\"id\":\"s_novoconsenso\",\"role\":\"echoes\"}],\"indicator\":null,\"claimed_value\":null,\"period\":null}],\"notes\":[{\"i\":0,\"context\":\"A ideia de que a credibilidade fiscal sustenta a política de juros aparece na dominância fiscal: com dívida alta, o que o governo promete sobre suas contas pesa tanto quanto a taxa do Banco Central para controlar a inflação.\",\"against\":\"s_novoconsenso\",\"counterpoint\":\"O novo consenso dá mais peso à independência do Banco Central e à meta de inflação, e vê a política fiscal como assunto separado da taxa de juros.\"}]}",
+   "usage": {
+    "input_tokens": 1379,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 13724,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 374,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    }
+   },
+   "stopReason": "end_turn",
+   "usd": 0.00046214000000000004,
+   "ms": 2400,
+   "firstCardMs": 2347
+  }
+ ]
+}
