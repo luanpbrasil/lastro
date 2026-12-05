@@ -4,7 +4,7 @@ import type { Indicator } from "../../../shared/schema";
 import { stanceView } from "../../../shared/stance";
 import { fmtTime } from "../../../shared/transcript";
 import type { PostCard, StoredCard } from "../types";
-import { cardLang } from "./card-lang";
+import { cardLang } from "../card-lang";
 import { intlLocale, locale, t } from "./i18n";
 
 /**
