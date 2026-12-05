@@ -40,8 +40,13 @@ const Ctor = (globalThis as unknown as { SpeechRecognition?: RecognitionCtor; we
 
 /** Chrome's speech recognition is there (desktop Chrome). */
 export const hasRecognition = (): boolean => !!Ctor;
+/** Chrome's own brand on a computer, from User-Agent Client Hints (other browsers, and phones, don't qualify). */
+function desktopChrome(): boolean {
+  const ua = (navigator as Navigator & { userAgentData?: { mobile?: boolean; brands?: { brand: string }[] } }).userAgentData;
+  return !!ua && ua.mobile === false && !!ua.brands?.some((b) => b.brand === "Google Chrome");
+}
 /** Tab audio into speech recognition needs desktop Chrome: the track overload of start() and tab capture with audio. */
-export const isSupported = (): boolean => hasRecognition() && !!navigator.mediaDevices?.getDisplayMedia;
+export const isSupported = (): boolean => desktopChrome() && hasRecognition() && !!navigator.mediaDevices?.getDisplayMedia;
 
 /** Why recognition stopped for good. */
 export type SpeechError = "not-allowed" | "language-not-supported" | "audio-capture" | "network";

@@ -124,6 +124,10 @@ class VideoSession {
   private pending = 0;
   private feeder: CaptionFeeder | null = null;
   private captionsLang = "";
+  /** From the page's player data, sent with each session for the Worker's topic check (not stored). */
+  private description = "";
+  /** False once the topic check said no and the viewer chose "Analyse this video": its cards never list the video. */
+  private topical = true;
   private ccRefreshed = false;
   private retracked = false;
   /** Waiting for captions that may still come (the viewer turns them on), after none were found. */
@@ -255,7 +259,9 @@ class VideoSession {
     const { title, description } = await videoMeta(this.videoId);
     if (!current()) return;
     topics ??= new TopicScorer(topicModel as TopicModel);
-    if (!force && !shouldAnalyze(topics.classify(title, description))) {
+    this.description = description;
+    this.topical = shouldAnalyze(topics.classify(title, description));
+    if (!force && !this.topical) {
       this.phase = "offTopic";
       overlay.setAction(t("ext.analyse"), () => {
         overlay.setAction(null);
@@ -359,7 +365,7 @@ class VideoSession {
   }
 
   private async openSession(source: "captions" | "speech"): Promise<{ session: string } | { error: ErrorCode }> {
-    const r = await api("POST", `/api/videos/${this.videoId}/sessions`, JSON.stringify({ source }));
+    const r = await api("POST", `/api/videos/${this.videoId}/sessions`, JSON.stringify({ source, description: this.description, ...(this.topical ? {} : { unlisted: true }) }));
     if (r.status === 201) return { session: (r.data as SessionResponse).session };
     return { error: (r.data as { error?: ErrorCode } | null)?.error ?? "unavailable" };
   }

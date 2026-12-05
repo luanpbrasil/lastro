@@ -25,7 +25,9 @@ D1: videos, chunks, coverage, cards, sessions, daily limits
 Page: shows the cards and the history
 ```
 
-Polling is the only way cards reach the page, so a video someone has already listened to shows its cards right away. The "Recently analysed" list under the player opens any of them.
+Polling is the only way cards reach the page, so a video someone has already listened to shows its cards right away. The "Recently analysed" list under the player opens them.
+
+**What "Recently analysed" lists.** Only videos that read as economics or politics and have a card linked to the knowledge graph (`videos.listed`). The topic verdict (`videos.topic`) is the extension's classifier (`../shared/topics.ts`, `src/worker/topic.ts`) on the title and description, worked out once: from the watch page the language lookup already reads, or from the description the extension sends with a session (used for this only, never stored). Other videos can still be analysed on request ("Listen anyway" on the page, "Analyse this video" in the extension); those sessions are `unlisted` and never list the video. Videos analysed before migration `0011` start unlisted: `scripts/stored-cards.ts` writes the SQL that lists those that qualify.
 
 The card schema, knowledge graph, stance logic, quote locator, name list, topic classifier and official-data code come from `../shared/`. The prompt is this app's own (`src/worker/factcheck.ts`).
 

@@ -34,6 +34,7 @@ const en = {
   "nav.how": "How it works",
   "listen.start": "Listen to this video",
   "listen.stop": "Stop listening",
+  "listen.anyway": "Listen anyway",
   "lang.title": "Language spoken in the video",
   "lang.detected": "detected",
   "hint.privacy": "Chrome transcribes the tab’s audio with its speech recognition service, and the transcript is analysed by Claude or Cloudflare Workers AI. To prevent abuse we keep the transcript for 30 days, with nothing about you.",
@@ -48,6 +49,7 @@ const en = {
   "history.checkedOne": "1 number checked",
 
   "status.share": "In Chrome’s dialog, choose this tab and turn on “Share tab audio”.",
+  "status.offTopic": "This video doesn’t look like economics or politics: Lastro may find little in it, and it won’t appear under “Recently analysed”.",
   "status.listening": "Listening…",
   "status.heard": "Listening · {heard} heard, {sent} analysed",
   "status.analysing": "Analysing…",
@@ -164,6 +166,7 @@ const pt: typeof en = {
   "nav.how": "Como funciona",
   "listen.start": "Ouvir este vídeo",
   "listen.stop": "Parar de ouvir",
+  "listen.anyway": "Ouvir mesmo assim",
   "lang.title": "Idioma falado no vídeo",
   "lang.detected": "detectado",
   "hint.privacy": "O Chrome transcreve o áudio da aba com o serviço de reconhecimento de fala dele, e a transcrição é analisada pelo Claude ou pelo Cloudflare Workers AI. Para evitar abusos, guardamos a transcrição por 30 dias, sem nenhum dado sobre você.",
@@ -178,6 +181,7 @@ const pt: typeof en = {
   "history.checkedOne": "1 número conferido",
 
   "status.share": "Na janela do Chrome, escolha esta aba e ative “Compartilhar áudio da aba”.",
+  "status.offTopic": "Este vídeo não parece ser de economia ou política: o Lastro pode achar pouco nele, e ele não vai aparecer em “Analisados recentemente”.",
   "status.listening": "Ouvindo…",
   "status.heard": "Ouvindo · {heard} ouvidas, {sent} analisadas",
   "status.analysing": "Analisando…",

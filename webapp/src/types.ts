@@ -76,6 +76,8 @@ export interface VideosResponse {
 export interface LanguageResponse {
   lang: string | null;
   source: "audio" | "captions" | "title" | null;
+  /** Whether the video reads as economics or politics (title and description). Other videos can be analysed on request, unlisted. */
+  topic: boolean;
 }
 
 /** POST /api/videos/:id/sessions. `captions`: the video's captions, sent by the extension (faster pacing, own cap). */
