@@ -103,7 +103,11 @@ const clean = (segs: Segment[]) =>
     return t ? [{ s: Math.round(x.s), d: Math.round(x.d), t }] : [];
   });
 
-function golds(): { gold: Gold; title: string; segs: Segment[] }[] {
+/**
+ * Real videos' transcripts live in fixtures/transcripts/, which stays local (.gitignore), so a fresh clone lacks them:
+ * segs is then null. Replay doesn't need them (each recorded chunk carries its input); --live and --plan skip that video.
+ */
+function golds(): { gold: Gold; title: string; segs: Segment[] | null }[] {
   const only = opt("video");
   return readdirSync("eval/gold")
     .filter((f) => f.endsWith(".json"))
@@ -111,8 +115,8 @@ function golds(): { gold: Gold; title: string; segs: Segment[] }[] {
     .filter((g) => !only || g.videoId === only)
     .map((gold) => {
       const file = gold.transcript ?? `fixtures/transcripts/${gold.videoId}.json`;
-      const t = JSON.parse(readFileSync(file, "utf8")) as { title?: string; segments: Segment[] };
-      return { gold, title: cleanTitle(gold.title ?? t.title ?? ""), segs: t.segments };
+      const t = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as { title?: string; segments: Segment[] }) : null;
+      return { gold, title: cleanTitle(gold.title ?? t?.title ?? ""), segs: t?.segments ?? null };
     });
 }
 
@@ -193,8 +197,11 @@ function namedByModel(text: string): number {
 
 async function main() {
   const videos = golds();
+  const missing = videos.filter((v) => !v.segs).map((v) => v.gold.videoId);
+  if (missing.length && (flag("plan") || flag("live"))) console.log(`  no local transcript, skipped: ${missing.join(", ")}`);
   if (flag("plan")) {
     for (const v of videos) {
+      if (!v.segs) continue;
       const ch = (chunker === "captions" ? captionChunks : uploaderChunks)(v.segs).map(clean).filter((c) => c.length);
       console.log(`  ${v.gold.videoId}: ${v.segs.length} segments, ${Math.round((v.segs.at(-1)!.s + v.segs.at(-1)!.d) / 1000)} s → ${ch.length} chunks: ${ch.map((c) => `${c.length}seg/${c.reduce((n, s) => n + s.t.length, 0)}ch`).join(", ")}`);
     }
@@ -209,6 +216,7 @@ async function main() {
     let spent = 0;
     for (let r = 1; r <= runs; r++) {
       for (const v of videos) {
+        if (!v.segs) continue;
         const chunks = await liveRun(key, v.title, v.segs);
         const usd = chunks.reduce((n, c) => n + c.usd, 0);
         spent += usd;

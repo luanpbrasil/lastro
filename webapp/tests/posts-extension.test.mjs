@@ -1,9 +1,21 @@
-import { test } from "node:test";
+import { test as nodeTest, after } from "node:test";
 import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { chromium } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
+
+// 20 s for each test. `node --test-timeout` would also cap the whole file, which runs well past 20 s in CI.
+const test = (name, fn) => nodeTest(name, { timeout: 20_000 }, fn);
+// Every test closes its browser; this closes any a timed-out or failed test left open.
+const browsers = new Set();
+after(() => Promise.all([...browsers].map(browser => browser.close().catch(() => {}))));
+async function launch() {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  browsers.add(browser);
+  browser.on("disconnected", () => browsers.delete(browser));
+  return browser;
+}
 
 const ownText = "Juros altos reduzem o investimento no Brasil.";
 const card = { quote: ownText, paraphrase: "A autora afirma que juros altos reduzem o investimento no Brasil.", kind: "theory", nodes: [{ id: "s_keynes", role: "echoes" }], indicator: null, claimed_value: null, period: null, check: null };
@@ -22,7 +34,7 @@ function fixture(options = {}) {
   return `<html lang="pt"><head><meta charset="utf-8"></head><body><main>${posts.map(post => `<div data-testid="cellInnerDiv">${postMarkup(post)}</div>`).join("")}</main></body></html>`;
 }
 async function pageFor(options = {}) {
-  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  const browser = await launch();
   try {
     const page = await browser.newPage({ locale: options.locale ?? "pt-BR" });
     page.setDefaultTimeout(3000);
@@ -241,7 +253,7 @@ test("install/update injects only each host's declared scripts, preserving YouTu
 
 test("the newer YouTube content script still opens saved context and seeks through its video timestamp", async () => {
   const youtube = await build({ entryPoints: ["extension/src/content.ts"], bundle: true, write: false, format: "iife", loader: { ".css": "text" } });
-  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  const browser = await launch();
   try {
     const page = await browser.newPage({ locale: "pt-BR" });
     page.setDefaultTimeout(3000);

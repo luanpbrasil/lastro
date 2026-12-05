@@ -105,6 +105,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
   } else if (req.method !== "GET") return refuse("bad_request", 405);
 
   if (url.pathname === "/api/videos" && req.method === "GET") return getVideos(env);
+  if (url.pathname === "/api/version" && req.method === "GET") return getVersion();
   if (url.pathname === "/api/posts/analyze" && req.method === "POST") {
     const work = analysePost(req, env);
     ctx.waitUntil(work);
@@ -136,6 +137,14 @@ export default {
     }
   },
 };
+
+/** Which build is live: the commit and build time vite.config.ts set ("dev" and null in bundles built without them). */
+function getVersion(): Response {
+  return json({
+    commit: typeof __LASTRO_COMMIT__ === "string" ? __LASTRO_COMMIT__ : "dev",
+    builtAt: typeof __LASTRO_BUILT_AT__ === "string" ? __LASTRO_BUILT_AT__ : null,
+  });
+}
 
 async function readBody(req: Request): Promise<Record<string, unknown> | null> {
   const raw = await req.text().catch(() => "");
