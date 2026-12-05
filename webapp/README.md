@@ -25,7 +25,9 @@ D1: videos, chunks, coverage, cards, sessions, daily limits
 Page: shows the cards and the history
 ```
 
-Polling is the only way cards reach the page, so a video someone has already listened to shows its cards right away. The "Recently analysed" list under the player opens any of them.
+Polling is the only way cards reach the page, so a video someone has already listened to shows its cards right away. The "Recently analysed" list under the player opens them.
+
+**What "Recently analysed" lists.** Only videos that read as economics or politics and have a card linked to the knowledge graph (`videos.listed`). The topic verdict (`videos.topic`) is the extension's classifier (`../shared/topics.ts`, `src/worker/topic.ts`) on the title and description, worked out once: from the watch page the language lookup already reads, or from the description the extension sends with a session (used for this only, never stored). Other videos can still be analysed on request ("Listen anyway" on the page, "Analyse this video" in the extension); those sessions are `unlisted` and never list the video. Videos analysed before migration `0011` start unlisted: `scripts/stored-cards.ts` writes the SQL that lists those that qualify.
 
 The card schema, knowledge graph, stance logic, quote locator, name list, topic classifier and official-data code come from `../shared/`. The prompt is this app's own (`src/worker/factcheck.ts`).
 
@@ -214,6 +216,8 @@ All set in `wrangler.toml`. A refused request never reaches the AI.
 | `MAX_MINUTES_PER_VIDEO` | 15 minutes analysed | One long video using up the day's neurons |
 | `MAX_CAPTION_MINUTES_PER_VIDEO` | 60 minutes analysed, from captions (the extension) | The same, for captions |
 | `IP_SESSION_CAP` | 6 sessions per connection per 2 hours | Repeatedly opening sessions |
+| `IP_DAILY_POST_CAP` | 20 new X-post analyses per connection per day | One person using up the day's budget on posts. Results already saved don't count |
+| `POST_BUDGET_SHARE` | 25% of each daily budget | X posts using up the budget videos need. Posts' use is counted in `usage_daily.post_usd` and `post_neurons` |
 | Real-time pacing | 30 characters/s (captions: 300), one upload per 10 s | Pouring in hours of text at once |
 | `API_LIMITER` | 60 requests per minute per connection, approximate | Flooding the API |
 

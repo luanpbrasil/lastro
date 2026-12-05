@@ -14,7 +14,12 @@ const FETCH_TIMEOUT_MS = 5000;
 /** The player response sits ~0.8–0.9 MB into the page; stop reading once it has gone by. */
 const MAX_PAGE_CHARS = 1_400_000;
 const START_MARKER = "ytInitialPlayerResponse";
-const END_MARKER = '"videoDetails"';
+const DETAILS_MARKER = '"videoDetails"';
+/** In videoDetails, the key right after shortDescription: once it is in, the tracks and the description are too. */
+const END_MARKER = '"isCrawlable"';
+/** videoDetails is short; if END_MARKER never shows up, stop this far past its start anyway. */
+const MAX_DETAILS_CHARS = 24_000;
+const MAX_DESCRIPTION_CHARS = 1500;
 
 /** The JSON array that starts at `from` (an index just past `[`'s key), found by matching brackets outside strings. */
 function arrayAt(text: string, from: number): unknown[] | null {
@@ -56,6 +61,7 @@ async function playerSection(videoId: string): Promise<string | null> {
   const decoder = new TextDecoder();
   let text = "";
   let start = -1;
+  let details = -1;
   for (;;) {
     const { value, done } = await reader.read();
     if (done) break;
@@ -64,7 +70,9 @@ async function playerSection(videoId: string): Promise<string | null> {
     const from = Math.max(0, text.length - 32);
     text += decoder.decode(value, { stream: true });
     if (start < 0) start = text.indexOf(START_MARKER, from);
-    if ((start >= 0 && text.indexOf(END_MARKER, Math.max(start, from)) >= 0) || text.length > MAX_PAGE_CHARS) break;
+    if (start >= 0 && details < 0) details = text.indexOf(DETAILS_MARKER, Math.max(start, from));
+    if (details >= 0 && (text.indexOf(END_MARKER, Math.max(details, from)) >= 0 || text.length > details + MAX_DETAILS_CHARS)) break;
+    if (text.length > MAX_PAGE_CHARS) break;
   }
   void reader.cancel().catch(() => {});
   return start >= 0 ? text.slice(start) : null;
@@ -85,13 +93,27 @@ export function tracksFromSection(section: string): PlayerTracks {
   return { audio, captions };
 }
 
-export async function detectLanguage(videoId: string, title: string): Promise<DetectedLanguage | null> {
+/** videoDetails.shortDescription from the watch page's text, for the topic check only (never stored). "" if absent. */
+export function descriptionFromSection(section: string): string {
+  const m = /"shortDescription":"((?:[^"\\]|\\.)*)"/.exec(section);
+  if (!m) return "";
+  try {
+    return (JSON.parse(`"${m[1]}"`) as string).slice(0, MAX_DESCRIPTION_CHARS);
+  } catch {
+    return "";
+  }
+}
+
+/** The spoken language and the description, from one read of the watch page. */
+export async function readWatchPage(videoId: string, title: string): Promise<{ language: DetectedLanguage | null; description: string }> {
   let tracks: PlayerTracks | null = null;
+  let description = "";
   try {
     const section = await playerSection(videoId);
     tracks = section ? tracksFromSection(section) : null;
+    description = section ? descriptionFromSection(section) : "";
   } catch (err) {
-    console.error("language lookup failed", videoId, err instanceof Error ? err.message : String(err));
+    console.error("watch page lookup failed", videoId, err instanceof Error ? err.message : String(err));
   }
-  return detectFrom(tracks, title);
+  return { language: detectFrom(tracks, title), description };
 }

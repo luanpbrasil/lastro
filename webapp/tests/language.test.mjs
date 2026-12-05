@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 const out = await build({ entryPoints: ["tests/language-entry.ts"], bundle: true, write: false, format: "esm", platform: "node" });
-const { cleanTracks, detectFrom, tracksFromPlayerResponse, tracksFromSection } = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
+const { cleanTracks, descriptionFromSection, detectFrom, tracksFromPlayerResponse, tracksFromSection } = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
 
 /** A player response shaped like movie_player.getPlayerResponse() / ytInitialPlayerResponse, trimmed to what matters. */
 const player = ({ audio = [], captions = [], title = "" } = {}) => ({
@@ -65,4 +65,12 @@ test("the extension never calls the Worker's language endpoint (which fetches Yo
   for (const f of ["content.ts", "youtube.ts", "hook.ts", "background.ts"]) {
     assert.doesNotMatch(await readFile(`extension/src/${f}`, "utf8"), /\/language["`'/]/, f);
   }
+});
+
+test("the watch page's description is read for the topic check: escapes decoded, capped, empty when absent", () => {
+  const section = (pr) => `var ytInitialPlayerResponse = ${JSON.stringify(pr)};`;
+  const description = 'Juros, inflação e o "teto" de gastos\nLinks: https://exemplo.org';
+  assert.equal(descriptionFromSection(section({ videoDetails: { videoId: "abcDEF12345", shortDescription: description, isCrawlable: true } })), description);
+  assert.equal(descriptionFromSection(section({ videoDetails: { videoId: "abcDEF12345", shortDescription: "x".repeat(5000) } })).length, 1500);
+  assert.equal(descriptionFromSection(section({ videoDetails: { videoId: "abcDEF12345" } })), "");
 });

@@ -28,6 +28,8 @@ const langSelect = $<HTMLSelectElement>("lang");
 const LANG_KEY = "lastro-lang";
 let detectedLang: string | null = null;
 let langNote = "";
+/** Whether the video reads as economics or politics (the Worker's topic check). Others can be listened to anyway, unlisted. */
+let topical = true;
 function fillLanguages(): void {
   langSelect.replaceChildren(
     ...LANGUAGES.map((l) => {
@@ -64,6 +66,7 @@ async function detectLanguage(id: string): Promise<void> {
   const mine = ++langRequest;
   detectedLang = null;
   langNote = "";
+  topical = true;
   fillLanguages();
   langSelect.value = fallbackLang();
   render();
@@ -71,6 +74,11 @@ async function detectLanguage(id: string): Promise<void> {
     const r = await fetch(`/api/videos/${id}/language`);
     if (!r.ok || mine !== langRequest) return;
     const data = (await r.json()) as LanguageResponse;
+    if (mine !== langRequest) return;
+    if (data.topic === false && !listening) {
+      topical = false;
+      render();
+    }
     const tag = data.lang ? recognitionTag(data.lang) : null;
     if (!tag || mine !== langRequest || listening) return;
     detectedLang = tag;
@@ -134,12 +142,12 @@ const transcriber = new TabTranscriber({
 });
 
 function render(): void {
-  listenLabel.textContent = listening ? t("listen.stop") : t("listen.start");
+  listenLabel.textContent = listening ? t("listen.stop") : topical ? t("listen.start") : t("listen.anyway");
   listenBtn.classList.toggle("listening", listening);
   langSelect.disabled = listening;
   const parts: string[] = [];
   if (notice) parts.push(notice);
-  else if (!listening && supported) parts.push(`${langNote ? `${langNote} ` : ""}${t("status.share")}`);
+  else if (!listening && supported) parts.push(`${topical ? "" : `${t("status.offTopic")} `}${langNote ? `${langNote} ` : ""}${t("status.share")}`);
   else if (listening && !heard && quiet) parts.push(t("status.quiet", { lang: nameOf(langSelect.value) }));
   else if (listening) parts.push(heard ? t("status.heard", { heard, sent: sentSegments }) : t("status.listening"));
   if (pendingChunks) parts.push(t("status.analysing"));
@@ -189,7 +197,9 @@ function restartPolling(): void {
 /** A token that lets this page send transcript for this video. Null with `notice` set when refused. */
 async function openSession(): Promise<string | null> {
   try {
-    const r = await fetch(`/api/videos/${videoId}/sessions`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+    // A video the topic check didn't recognise is analysed on request, but never listed under "Recently analysed".
+    const body = JSON.stringify(topical ? {} : { unlisted: true });
+    const r = await fetch(`/api/videos/${videoId}/sessions`, { method: "POST", headers: { "content-type": "application/json" }, body });
     const data = (await r.json()) as SessionResponse & { error: ErrorCode };
     if (r.ok) return data.session;
     notice = refusal(data.error);
@@ -297,7 +307,9 @@ document.addEventListener("visibilitychange", () => {
 void history.load();
 
 if (!supported) {
-  listenBtn.disabled = true;
+  // Listening needs Chrome on a computer: elsewhere the controls go, and one line says why. Saved cards still show.
+  listenBtn.hidden = true;
+  langSelect.closest("label")!.hidden = true;
   hint.textContent = t("hint.unsupported");
 }
 

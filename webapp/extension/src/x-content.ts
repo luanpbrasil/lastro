@@ -131,10 +131,13 @@ function mount(article: HTMLElement, observation: Exclude<Observation, { state: 
       closeActivePanel = close;
       action!.setAttribute("aria-expanded", "true");
       let inProgress = false;
+      let limited = false;
       try {
         const reply = await chrome.runtime.sendMessage({ type: "api", method: "POST", path: "/api/posts/analyze", body: JSON.stringify(source) }) as ApiResult;
         if (!active || requestGeneration !== generation || !host.isConnected || !currentSource()) return;
-        inProgress = reply.status === 409 && (reply.data as { error?: string } | null)?.error === "in_progress";
+        const error = (reply.data as { error?: string } | null)?.error;
+        inProgress = reply.status === 409 && error === "in_progress";
+        limited = reply.status === 429 && (error === "ip_posts" || error === "neurons");
         if (reply.status !== 200) throw new Error("post unavailable");
         const result = reply.data as PostAnalysis;
         if (!result || !["complete", "empty"].includes(result.status) || !Array.isArray(result.cards) || result.source?.text !== source.text || result.source?.postId !== source.postId) throw new Error("invalid post response");
@@ -147,7 +150,7 @@ function mount(article: HTMLElement, observation: Exclude<Observation, { state: 
         const retry = el("button", "post-retry", t("post.retry"));
         retry.type = "button";
         retry.onclick = () => void show();
-        body.replaceChildren(el("p", "", t(inProgress ? "post.pending" : "post.failed")), retry);
+        body.replaceChildren(el("p", "", t(inProgress ? "post.pending" : limited ? "post.limit" : "post.failed")), ...(limited ? [] : [retry]));
       }
     };
     action.onclick = () => { if (panel) close(); else void show(); };

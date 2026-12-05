@@ -2,7 +2,8 @@ import type { Segment } from "../../../shared/schema";
 import { sha256Hex } from "../../../shared/transcript";
 import { MAX_CHUNK_CHARS, MAX_SEGMENTS, type CardsResponse, type CheckedCard, type CoverageResponse, type LanguageResponse, type ErrorCode, type SessionResponse, type StoredCard, type TranscriptResponse, type VideosResponse } from "../types";
 import { CLAUDE_MODEL, factCheckChunk, factCheckWithClaude, MAX_NEURONS_PER_CALL, MAX_USD_PER_CALL, WORKERS_AI_MODEL } from "./factcheck";
-import { detectLanguage } from "./language";
+import { readWatchPage } from "./language";
+import { isTopical } from "./topic";
 import { cleanSpeech, cleanTitle } from "./sanitize";
 import { parsePost, postWithClaude, postWithWorkersAI } from "./posts";
 import { comparePostCard } from "./post-comparisons";
@@ -25,6 +26,10 @@ interface Env {
   MAX_CAPTION_MINUTES_PER_VIDEO?: string;
   /** The Chrome extension's origins ("chrome-extension://<id>", comma-separated), allowed to send like the page. */
   EXTENSION_ORIGINS?: string;
+  /** New X-post analyses one connection can start per UTC day. Results already saved don't count. */
+  IP_DAILY_POST_CAP?: string;
+  /** The share (0 to 1) of each daily budget, dollars and neurons, that X-post analyses may use. */
+  POST_BUDGET_SHARE?: string;
 }
 
 type TextSource = "speech" | "captions";
@@ -168,9 +173,12 @@ function parseSegments(raw: unknown): Segment[] | null {
   return out.sort((a, b) => a.s - b.s);
 }
 
-/** The video's row, created on first sight with its title from YouTube. Null when YouTube says the video doesn't exist. */
-async function ensureVideo(env: Env, id: string): Promise<{ title: string } | null> {
-  const row = await env.DB.prepare("SELECT title FROM videos WHERE id = ?").bind(id).first<{ title: string }>();
+/**
+ * The video's row, created on first sight with its title from YouTube. Null when YouTube says the video doesn't exist.
+ * `topic`: whether it reads as economics or politics (null until worked out, see `settleTopic`).
+ */
+async function ensureVideo(env: Env, id: string): Promise<{ title: string; topic: number | null } | null> {
+  const row = await env.DB.prepare("SELECT title, topic FROM videos WHERE id = ?").bind(id).first<{ title: string; topic: number | null }>();
   if (row) return row;
   let title = "";
   let author = "";
@@ -188,13 +196,30 @@ async function ensureVideo(env: Env, id: string): Promise<{ title: string } | nu
     /* the title only helps the model: go on without it */
   }
   await env.DB.prepare("INSERT OR IGNORE INTO videos (id, title, author, created_at) VALUES (?, ?, ?, ?)").bind(id, title, author, Date.now()).run();
-  return { title };
+  return { title, topic: null };
+}
+
+/**
+ * Work out once whether the video reads as economics or politics, from its title and description (the watch page's,
+ * or the one the extension read from the page). Only such videos can be listed under "Recently analysed".
+ */
+async function settleTopic(env: Env, id: string, video: { title: string; topic: number | null }, description: string): Promise<boolean> {
+  if (video.topic !== null) return video.topic === 1;
+  const topical = isTopical(video.title, description);
+  await env.DB.prepare("UPDATE videos SET topic = ? WHERE id = ? AND topic IS NULL").bind(topical ? 1 : 0, id).run();
+  return topical;
 }
 
 /** A token that lets this page send transcript for this one video: speech heard in the tab, or the video's captions. */
 async function postSession(req: Request, env: Env, videoId: string): Promise<Response> {
-  const source: TextSource = (await readBody(req))?.source === "captions" ? "captions" : "speech";
-  if (!(await ensureVideo(env, videoId))) return refuse("video_not_found", 404);
+  const request = await readBody(req);
+  const source: TextSource = request?.source === "captions" ? "captions" : "speech";
+  // The viewer chose to analyse a video the topic check didn't recognise: its cards never list the video.
+  const unlisted = request?.unlisted === true ? 1 : 0;
+  const video = await ensureVideo(env, videoId);
+  if (!video) return refuse("video_not_found", 404);
+  // The extension sends the description it read from the page; the topic check is the only use, and it isn't stored.
+  await settleTopic(env, videoId, video, typeof request?.description === "string" ? cleanSpeech(request.description.slice(0, 5000), 1500) : "");
 
   const now = Date.now();
   const day = today();
@@ -222,9 +247,9 @@ async function postSession(req: Request, env: Env, videoId: string): Promise<Res
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   const session = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
   const created = await env.DB.prepare(
-    "INSERT INTO sessions (token_hash, video_id, ip_hash, created_at, source) SELECT ?1, ?2, ?3, ?4, ?6 WHERE (SELECT COUNT(*) FROM sessions WHERE ip_hash = ?3) < ?5 RETURNING token_hash",
+    "INSERT INTO sessions (token_hash, video_id, ip_hash, created_at, source, unlisted) SELECT ?1, ?2, ?3, ?4, ?6, ?7 WHERE (SELECT COUNT(*) FROM sessions WHERE ip_hash = ?3) < ?5 RETURNING token_hash",
   )
-    .bind(await sha256Hex(session), videoId, ipHash, now, num(env.IP_SESSION_CAP, 6), source)
+    .bind(await sha256Hex(session), videoId, ipHash, now, num(env.IP_SESSION_CAP, 6), source, unlisted)
     .first();
   if (!created) return refuse("ip_sessions", 429);
   const body: SessionResponse = { session };
@@ -245,10 +270,10 @@ async function postTranscript(req: Request, env: Env, ctx: ExecutionContext, vid
      WHERE token_hash = ?3 AND video_id = ?4 AND created_at >= ?5
        AND ?2 - last_chunk_at >= ?6
        AND chars + ?1 <= (?2 - created_at) / 1000.0 * (CASE source WHEN 'captions' THEN ?9 ELSE ?7 END) + (CASE source WHEN 'captions' THEN ?10 ELSE ?8 END)
-     RETURNING ip_hash, source`,
+     RETURNING ip_hash, source, unlisted`,
   )
     .bind(chars, now, tokenHash, videoId, now - SESSION_TTL_MS, MIN_CHUNK_INTERVAL_MS, CHARS_PER_SECOND, CHAR_BURST, CAPTION_CHARS_PER_SECOND, CAPTION_BURST)
-    .first<{ ip_hash: string; source: string }>();
+    .first<{ ip_hash: string; source: string; unlisted: number }>();
   if (!paced) {
     const known = await env.DB.prepare("SELECT 1 FROM sessions WHERE token_hash = ? AND video_id = ? AND created_at >= ?").bind(tokenHash, videoId, now - SESSION_TTL_MS).first();
     if (!known) return refuse("session_invalid", 403);
@@ -313,7 +338,7 @@ async function postTranscript(req: Request, env: Env, ctx: ExecutionContext, vid
 
   // The model can take longer than the 30 s allowed after a response, so hold the response open while it runs.
   // waitUntil only matters if the page goes away meanwhile.
-  const work = runChunk(env, day, videoId, chunkId, { title: video.title, lang, source }, kept, reserved.provider);
+  const work = runChunk(env, day, videoId, chunkId, { title: video.title, lang, source }, kept, reserved.provider, paced.unlisted !== 1);
   ctx.waitUntil(work);
   await work;
   return json(reply, 202);
@@ -353,29 +378,56 @@ async function reserve(env: Env, day: string, videoId: string, ipHash: string): 
   return (await reserveNeurons(env, day)) ? { provider: "workers-ai" } : "neurons";
 }
 
-async function reserveUsd(env: Env, day: string): Promise<boolean> {
-  const row = await env.DB.prepare(
-    "INSERT INTO usage_daily (day, usd) SELECT ?1, ?2 WHERE ?2 <= ?3 ON CONFLICT (day) DO UPDATE SET usd = usd + ?2 WHERE usd + ?2 <= ?3 RETURNING usd",
-  )
-    .bind(day, MAX_USD_PER_CALL, num(env.DAILY_USD_CAP, 1))
-    .first();
+/**
+ * Reserve one call's maximum cost in the day's total, atomically. A post (`post`) also counts it in the posts' own
+ * total, which may reach only POST_BUDGET_SHARE of the cap, so posts can't use up the budget videos need.
+ */
+async function reserveUsd(env: Env, day: string, post = false): Promise<boolean> {
+  return reserveBudget(env, day, "usd", MAX_USD_PER_CALL, num(env.DAILY_USD_CAP, 1), post);
+}
+
+async function reserveNeurons(env: Env, day: string, post = false): Promise<boolean> {
+  return reserveBudget(env, day, "neurons", MAX_NEURONS_PER_CALL, num(env.DAILY_NEURON_CAP, 9000), post);
+}
+
+async function reserveBudget(env: Env, day: string, column: "usd" | "neurons", amount: number, cap: number, post: boolean): Promise<boolean> {
+  const postColumn = column === "usd" ? "post_usd" : "post_neurons";
+  const row = await (post
+    ? env.DB.prepare(
+        `INSERT INTO usage_daily (day, ${column}, ${postColumn}) SELECT ?1, ?2, ?2 WHERE ?2 <= ?3 AND ?2 <= ?4
+         ON CONFLICT (day) DO UPDATE SET ${column} = ${column} + ?2, ${postColumn} = ${postColumn} + ?2
+         WHERE ${column} + ?2 <= ?3 AND ${postColumn} + ?2 <= ?4 RETURNING ${column}`,
+      ).bind(day, amount, cap, cap * postShare(env))
+    : env.DB.prepare(
+        `INSERT INTO usage_daily (day, ${column}) SELECT ?1, ?2 WHERE ?2 <= ?3
+         ON CONFLICT (day) DO UPDATE SET ${column} = ${column} + ?2 WHERE ${column} + ?2 <= ?3 RETURNING ${column}`,
+      ).bind(day, amount, cap)
+  ).first();
   return row !== null;
 }
 
-async function reserveNeurons(env: Env, day: string): Promise<boolean> {
-  const row = await env.DB.prepare(
-    "INSERT INTO usage_daily (day, neurons) SELECT ?1, ?2 WHERE ?2 <= ?3 ON CONFLICT (day) DO UPDATE SET neurons = neurons + ?2 WHERE neurons + ?2 <= ?3 RETURNING neurons",
-  )
-    .bind(day, MAX_NEURONS_PER_CALL, num(env.DAILY_NEURON_CAP, 9000))
-    .first();
-  return row !== null;
+const postShare = (env: Env) => Math.min(1, Math.max(0, num(env.POST_BUDGET_SHARE, 0.25)));
+
+/** Give back what a call didn't use: `actual` replaces the reservation in the day's total (and the posts' total). */
+function settle(env: Env, day: string, provider: Provider, actual: number, post = false) {
+  const [column, reserved] = provider === "claude" ? (["usd", MAX_USD_PER_CALL] as const) : (["neurons", MAX_NEURONS_PER_CALL] as const);
+  const also = post ? `, post_${column} = post_${column} + ?1` : "";
+  return env.DB.prepare(`UPDATE usage_daily SET ${column} = ${column} + ?1${also} WHERE day = ?2`).bind(actual - reserved, day);
 }
 
-/** Give back what a call didn't use: `actual` replaces the reservation in the day's total. */
-function settle(env: Env, day: string, provider: Provider, actual: number) {
-  return provider === "claude"
-    ? env.DB.prepare("UPDATE usage_daily SET usd = usd + ? WHERE day = ?").bind(actual - MAX_USD_PER_CALL, day)
-    : env.DB.prepare("UPDATE usage_daily SET neurons = neurons + ? WHERE day = ?").bind(actual - MAX_NEURONS_PER_CALL, day);
+/**
+ * Count one new post analysis against this connection's daily limit, atomically. The IP hash is kept only until the
+ * end of the UTC day, like the video limit's. A limit of 0 refuses every new post analysis.
+ */
+async function takePostSlot(env: Env, day: string, ipHash: string): Promise<boolean> {
+  const [, row] = await env.DB.batch([
+    env.DB.prepare("DELETE FROM daily_posts WHERE day < ?").bind(day),
+    env.DB.prepare(
+      `INSERT INTO daily_posts (day, ip_hash, n) SELECT ?1, ?2, 1 WHERE ?3 > 0
+       ON CONFLICT (day, ip_hash) DO UPDATE SET n = n + 1 WHERE n < ?3 RETURNING n`,
+    ).bind(day, ipHash, num(env.IP_DAILY_POST_CAP, 20)),
+  ]);
+  return row.results.length > 0;
 }
 
 async function runChunk(
@@ -386,6 +438,7 @@ async function runChunk(
   about: { title: string; lang: string | null; source: TextSource },
   segments: Segment[],
   provider: Provider,
+  listable: boolean,
 ): Promise<void> {
   // Whatever is still reserved when something fails, so the catch can give it back.
   let holding: Provider | null = provider;
@@ -393,16 +446,20 @@ async function runChunk(
   const insert = env.DB.prepare("INSERT INTO cards (video_id, chunk_id, start_ms, card) VALUES (?, ?, ?, ?)");
   let saved = 0;
   let facts = 0;
+  let linked = 0;
   const save = async (c: CheckedCard) => {
     await insert.bind(videoId, chunkId, c.startMs, JSON.stringify(c)).run();
     saved++;
     if (c.check?.official) facts++;
+    if (c.nodes.length > 0) linked++;
   };
   const finishChunk = (model: string, neurons: number, usd: number, spend: ReturnType<typeof settle>) =>
     env.DB.batch([
       env.DB.prepare("UPDATE videos SET card_count = card_count + ?, fact_count = fact_count + ?, analysed_at = ? WHERE id = ?").bind(saved, facts, Date.now(), videoId),
       env.DB.prepare("UPDATE chunks SET status = 'done', neurons = ?, usd = ?, model = ? WHERE id = ?").bind(neurons, usd, model, chunkId),
       spend,
+      // Listed once an economics or politics video has a card linked to the knowledge graph.
+      ...(listable && linked > 0 ? [env.DB.prepare("UPDATE videos SET listed = 1 WHERE id = ? AND topic = 1 AND listed = 0").bind(videoId)] : []),
     ]);
   try {
     const startMs = segments[0].s;
@@ -466,21 +523,22 @@ async function analysePost(req: Request, env: Env): Promise<Response> {
   if (outcome.status === "pending") return postInProgress();
   try {
     const day = today();
+    if (!(await takePostSlot(env, day, await hashIp(req)))) return refuse("ip_posts", 429);
     let cards: PostCard[] | undefined;
-    // Share exactly the existing atomic daily provider budgets. No video/session/history rows.
+    // The same atomic daily budgets as videos, of which posts may use only POST_BUDGET_SHARE. No video/session/history rows.
     // Unknown failed-call usage keeps its reservation, so retries cannot release paid capacity.
-    if (env.ANTHROPIC_API_KEY && await reserveUsd(env, day)) {
+    if (env.ANTHROPIC_API_KEY && await reserveUsd(env, day, true)) {
       try {
         const result = await postWithClaude(env.ANTHROPIC_API_KEY, source);
-        await settle(env, day, "claude", result.usd).run();
+        await settle(env, day, "claude", result.usd, true).run();
         cards = result.cards;
       } catch { console.error("post Claude analysis failed; trying Workers AI"); }
     }
     if (!cards) {
-      if (!await reserveNeurons(env, day)) return refuse("neurons", 429);
+      if (!await reserveNeurons(env, day, true)) return refuse("neurons", 429);
       try {
         const result = await postWithWorkersAI(env.AI, source);
-        await settle(env, day, "workers-ai", result.neurons).run();
+        await settle(env, day, "workers-ai", result.neurons, true).run();
         cards = result.cards;
       } catch {
         return refuse("unavailable", 503);
@@ -512,13 +570,23 @@ const LANG_TAG = /^[a-z]{2,3}(-[A-Za-z0-9]{2,4})?$/;
  * The language a video is spoken in, looked up once and kept with the video. Failures aren't kept, so a later
  * visit tries again; the per-connection rate limit bounds how often YouTube is asked.
  */
+/**
+ * The video's spoken language, and whether it reads as economics or politics, for the page before it listens. Both are
+ * worked out once, from one read of the watch page. Videos whose language was found before `topic` existed get it
+ * from their title alone.
+ */
 async function getLanguage(env: Env, videoId: string): Promise<Response> {
-  if (!(await ensureVideo(env, videoId))) return refuse("video_not_found", 404);
-  const row = await env.DB.prepare("SELECT title, lang, lang_source FROM videos WHERE id = ?").bind(videoId).first<{ title: string; lang: string | null; lang_source: LanguageResponse["source"] }>();
-  if (row?.lang) return json({ lang: row.lang, source: row.lang_source } satisfies LanguageResponse);
-  const found = await detectLanguage(videoId, row?.title ?? "");
-  if (found) await env.DB.prepare("UPDATE videos SET lang = ?, lang_source = ? WHERE id = ?").bind(found.lang, found.source, videoId).run();
-  return json({ lang: found?.lang ?? null, source: found?.source ?? null } satisfies LanguageResponse);
+  const video = await ensureVideo(env, videoId);
+  if (!video) return refuse("video_not_found", 404);
+  const row = await env.DB.prepare("SELECT lang, lang_source FROM videos WHERE id = ?").bind(videoId).first<{ lang: string | null; lang_source: LanguageResponse["source"] }>();
+  if (row?.lang) {
+    const topic = await settleTopic(env, videoId, video, "");
+    return json({ lang: row.lang, source: row.lang_source, topic } satisfies LanguageResponse);
+  }
+  const { language, description } = await readWatchPage(videoId, video.title);
+  if (language) await env.DB.prepare("UPDATE videos SET lang = ?, lang_source = ? WHERE id = ?").bind(language.lang, language.source, videoId).run();
+  const topic = await settleTopic(env, videoId, video, description);
+  return json({ lang: language?.lang ?? null, source: language?.source ?? null, topic } satisfies LanguageResponse);
 }
 
 /**
@@ -539,9 +607,9 @@ async function getCoverage(env: Env, videoId: string): Promise<Response> {
 
 const HISTORY_SIZE = 24;
 
-/** The most recently analysed videos, for the history on the page. Reads at most HISTORY_SIZE rows. */
+/** The most recently analysed listed videos (see `settleTopic` and `runChunk`), for the history on the page. Reads at most HISTORY_SIZE rows. */
 async function getVideos(env: Env): Promise<Response> {
-  const rows = await env.DB.prepare("SELECT id, title, author, card_count, fact_count, analysed_at FROM videos WHERE analysed_at IS NOT NULL ORDER BY analysed_at DESC LIMIT ?")
+  const rows = await env.DB.prepare("SELECT id, title, author, card_count, fact_count, analysed_at FROM videos WHERE listed = 1 AND analysed_at IS NOT NULL ORDER BY analysed_at DESC LIMIT ?")
     .bind(HISTORY_SIZE)
     .all<{ id: string; title: string; author: string; card_count: number; fact_count: number; analysed_at: number }>();
   const body: VideosResponse = {
