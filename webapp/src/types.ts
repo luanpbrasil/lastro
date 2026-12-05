@@ -102,6 +102,7 @@ export type ErrorCode =
   | "rate_limited"
   | "ip_sessions"
   | "ip_videos"
+  | "ip_posts"
   | "neurons"
   | "video_limit"
   | "in_progress"

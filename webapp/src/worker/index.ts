@@ -25,6 +25,10 @@ interface Env {
   MAX_CAPTION_MINUTES_PER_VIDEO?: string;
   /** The Chrome extension's origins ("chrome-extension://<id>", comma-separated), allowed to send like the page. */
   EXTENSION_ORIGINS?: string;
+  /** New X-post analyses one connection can start per UTC day. Results already saved don't count. */
+  IP_DAILY_POST_CAP?: string;
+  /** The share (0 to 1) of each daily budget, dollars and neurons, that X-post analyses may use. */
+  POST_BUDGET_SHARE?: string;
 }
 
 type TextSource = "speech" | "captions";
@@ -344,29 +348,56 @@ async function reserve(env: Env, day: string, videoId: string, ipHash: string): 
   return (await reserveNeurons(env, day)) ? { provider: "workers-ai" } : "neurons";
 }
 
-async function reserveUsd(env: Env, day: string): Promise<boolean> {
-  const row = await env.DB.prepare(
-    "INSERT INTO usage_daily (day, usd) SELECT ?1, ?2 WHERE ?2 <= ?3 ON CONFLICT (day) DO UPDATE SET usd = usd + ?2 WHERE usd + ?2 <= ?3 RETURNING usd",
-  )
-    .bind(day, MAX_USD_PER_CALL, num(env.DAILY_USD_CAP, 1))
-    .first();
+/**
+ * Reserve one call's maximum cost in the day's total, atomically. A post (`post`) also counts it in the posts' own
+ * total, which may reach only POST_BUDGET_SHARE of the cap, so posts can't use up the budget videos need.
+ */
+async function reserveUsd(env: Env, day: string, post = false): Promise<boolean> {
+  return reserveBudget(env, day, "usd", MAX_USD_PER_CALL, num(env.DAILY_USD_CAP, 1), post);
+}
+
+async function reserveNeurons(env: Env, day: string, post = false): Promise<boolean> {
+  return reserveBudget(env, day, "neurons", MAX_NEURONS_PER_CALL, num(env.DAILY_NEURON_CAP, 9000), post);
+}
+
+async function reserveBudget(env: Env, day: string, column: "usd" | "neurons", amount: number, cap: number, post: boolean): Promise<boolean> {
+  const postColumn = column === "usd" ? "post_usd" : "post_neurons";
+  const row = await (post
+    ? env.DB.prepare(
+        `INSERT INTO usage_daily (day, ${column}, ${postColumn}) SELECT ?1, ?2, ?2 WHERE ?2 <= ?3 AND ?2 <= ?4
+         ON CONFLICT (day) DO UPDATE SET ${column} = ${column} + ?2, ${postColumn} = ${postColumn} + ?2
+         WHERE ${column} + ?2 <= ?3 AND ${postColumn} + ?2 <= ?4 RETURNING ${column}`,
+      ).bind(day, amount, cap, cap * postShare(env))
+    : env.DB.prepare(
+        `INSERT INTO usage_daily (day, ${column}) SELECT ?1, ?2 WHERE ?2 <= ?3
+         ON CONFLICT (day) DO UPDATE SET ${column} = ${column} + ?2 WHERE ${column} + ?2 <= ?3 RETURNING ${column}`,
+      ).bind(day, amount, cap)
+  ).first();
   return row !== null;
 }
 
-async function reserveNeurons(env: Env, day: string): Promise<boolean> {
-  const row = await env.DB.prepare(
-    "INSERT INTO usage_daily (day, neurons) SELECT ?1, ?2 WHERE ?2 <= ?3 ON CONFLICT (day) DO UPDATE SET neurons = neurons + ?2 WHERE neurons + ?2 <= ?3 RETURNING neurons",
-  )
-    .bind(day, MAX_NEURONS_PER_CALL, num(env.DAILY_NEURON_CAP, 9000))
-    .first();
-  return row !== null;
+const postShare = (env: Env) => Math.min(1, Math.max(0, num(env.POST_BUDGET_SHARE, 0.25)));
+
+/** Give back what a call didn't use: `actual` replaces the reservation in the day's total (and the posts' total). */
+function settle(env: Env, day: string, provider: Provider, actual: number, post = false) {
+  const [column, reserved] = provider === "claude" ? (["usd", MAX_USD_PER_CALL] as const) : (["neurons", MAX_NEURONS_PER_CALL] as const);
+  const also = post ? `, post_${column} = post_${column} + ?1` : "";
+  return env.DB.prepare(`UPDATE usage_daily SET ${column} = ${column} + ?1${also} WHERE day = ?2`).bind(actual - reserved, day);
 }
 
-/** Give back what a call didn't use: `actual` replaces the reservation in the day's total. */
-function settle(env: Env, day: string, provider: Provider, actual: number) {
-  return provider === "claude"
-    ? env.DB.prepare("UPDATE usage_daily SET usd = usd + ? WHERE day = ?").bind(actual - MAX_USD_PER_CALL, day)
-    : env.DB.prepare("UPDATE usage_daily SET neurons = neurons + ? WHERE day = ?").bind(actual - MAX_NEURONS_PER_CALL, day);
+/**
+ * Count one new post analysis against this connection's daily limit, atomically. The IP hash is kept only until the
+ * end of the UTC day, like the video limit's. A limit of 0 refuses every new post analysis.
+ */
+async function takePostSlot(env: Env, day: string, ipHash: string): Promise<boolean> {
+  const [, row] = await env.DB.batch([
+    env.DB.prepare("DELETE FROM daily_posts WHERE day < ?").bind(day),
+    env.DB.prepare(
+      `INSERT INTO daily_posts (day, ip_hash, n) SELECT ?1, ?2, 1 WHERE ?3 > 0
+       ON CONFLICT (day, ip_hash) DO UPDATE SET n = n + 1 WHERE n < ?3 RETURNING n`,
+    ).bind(day, ipHash, num(env.IP_DAILY_POST_CAP, 20)),
+  ]);
+  return row.results.length > 0;
 }
 
 async function runChunk(
@@ -457,21 +488,22 @@ async function analysePost(req: Request, env: Env): Promise<Response> {
   if (outcome.status === "pending") return postInProgress();
   try {
     const day = today();
+    if (!(await takePostSlot(env, day, await hashIp(req)))) return refuse("ip_posts", 429);
     let cards: PostCard[] | undefined;
-    // Share exactly the existing atomic daily provider budgets. No video/session/history rows.
+    // The same atomic daily budgets as videos, of which posts may use only POST_BUDGET_SHARE. No video/session/history rows.
     // Unknown failed-call usage keeps its reservation, so retries cannot release paid capacity.
-    if (env.ANTHROPIC_API_KEY && await reserveUsd(env, day)) {
+    if (env.ANTHROPIC_API_KEY && await reserveUsd(env, day, true)) {
       try {
         const result = await postWithClaude(env.ANTHROPIC_API_KEY, source);
-        await settle(env, day, "claude", result.usd).run();
+        await settle(env, day, "claude", result.usd, true).run();
         cards = result.cards;
       } catch { console.error("post Claude analysis failed; trying Workers AI"); }
     }
     if (!cards) {
-      if (!await reserveNeurons(env, day)) return refuse("neurons", 429);
+      if (!await reserveNeurons(env, day, true)) return refuse("neurons", 429);
       try {
         const result = await postWithWorkersAI(env.AI, source);
-        await settle(env, day, "workers-ai", result.neurons).run();
+        await settle(env, day, "workers-ai", result.neurons, true).run();
         cards = result.cards;
       } catch {
         return refuse("unavailable", 503);

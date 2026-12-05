@@ -212,6 +212,8 @@ All set in `wrangler.toml`. A refused request never reaches the AI.
 | `MAX_MINUTES_PER_VIDEO` | 15 minutes analysed | One long video using up the day's neurons |
 | `MAX_CAPTION_MINUTES_PER_VIDEO` | 60 minutes analysed, from captions (the extension) | The same, for captions |
 | `IP_SESSION_CAP` | 6 sessions per connection per 2 hours | Repeatedly opening sessions |
+| `IP_DAILY_POST_CAP` | 20 new X-post analyses per connection per day | One person using up the day's budget on posts. Results already saved don't count |
+| `POST_BUDGET_SHARE` | 25% of each daily budget | X posts using up the budget videos need. Posts' use is counted in `usage_daily.post_usd` and `post_neurons` |
 | Real-time pacing | 30 characters/s (captions: 300), one upload per 10 s | Pouring in hours of text at once |
 | `API_LIMITER` | 60 requests per minute per connection, approximate | Flooding the API |
 

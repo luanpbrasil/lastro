@@ -29,6 +29,10 @@ MAX_MINUTES_PER_VIDEO = "15"
 MAX_CAPTION_MINUTES_PER_VIDEO = "60"
 # Listening sessions one connection can hold in 2 hours.
 IP_SESSION_CAP = "6"
+# New X-post analyses one connection can start per UTC day. Results already saved are free and don't count.
+IP_DAILY_POST_CAP = "20"
+# The share of each daily budget (DAILY_USD_CAP and DAILY_NEURON_CAP) that X-post analyses may use, so videos keep the rest.
+POST_BUDGET_SHARE = "0.25"
 # Days to keep the transcript log (every upload's text and outcome; nothing about the sender).
 LOG_RETENTION_DAYS = "30"
 # The Lastro Chrome extension's origin (comma-separate several). This id comes from the "key" in
