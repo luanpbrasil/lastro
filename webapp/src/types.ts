@@ -15,6 +15,8 @@ export interface OfficialValue {
   periodLabel: string;
   /** Historical observation from the series fetched now, not a publication-time data vintage. */
   vintage?: "current-series";
+  /** For a video card: the video's publish day (YYYY-MM-DD) the value is taken as of. Absent: the latest value at analysis. */
+  asOf?: string;
   /** A thinned slice of the official series around the value, for the card's chart. Cards saved before it have none. */
   series?: { date: string; value: number }[];
 }

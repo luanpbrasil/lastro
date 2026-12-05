@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { compare, resolveFact } from "../../../shared/indicators";
+import { clean, compare, fmtDate, INDICATOR_DEFS, resolveFact, type Point } from "../../../shared/indicators";
 import { kgPromptText, node } from "../../../shared/kg";
 import { TranscriptIndex } from "../../../shared/locate";
 import { costUsd, RUNTIME_MODEL } from "../../../shared/prices";
@@ -9,8 +9,9 @@ import { UnitStreamParser } from "../../../shared/unitStream";
 import type { KgLang } from "../../../shared/kg-text";
 import { cardLang, clearLang } from "../card-lang";
 import { postLanguage } from "../post-language";
-import type { CheckedCard, FactCheck } from "../types";
+import type { CheckedCard, FactCheck, OfficialValue } from "../types";
 import { namesIn } from "./names";
+import { historicalIbge } from "./post-comparisons";
 import { noteIndex, notesRules, withNote, withoutNotes } from "./notes";
 import { isSafeParaphrase, isSafeText } from "./sanitize";
 
@@ -101,6 +102,8 @@ export interface ChunkInput {
   context: Segment[];
   segments: Segment[];
   knownIdeas: string[];
+  /** The video's publish day (YYYY-MM-DD), if known: a figure without a period of its own is checked as of that day. */
+  published?: string | null;
 }
 
 interface AiOutput {
@@ -206,10 +209,54 @@ function thin<T>(points: T[], max: number): T[] {
   return out;
 }
 
-async function checkFact(card: Card): Promise<FactCheck | null> {
+/**
+ * About how many days after the start of its reference period each figure comes out, so "as of a day" means the
+ * latest figure published by then: IPCA about the 10th of the next month, PNAD about a month after the rolling
+ * quarter ends, the debt figures about a month and a half after the month, GDP about two months after the quarter.
+ * Approximate on purpose: the comparison also accepts the release before, so a day or two either side doesn't matter.
+ */
+const RELEASE_LAG_DAYS: Record<Indicator, number> = {
+  selic_meta: 0, cambio_usd: 0, focus_selic: 0, ipca_12m: 40, ipca_mensal: 40, desemprego: 60, dbgg_pib: 65, dlsp_pib: 65, pib_tri: 155,
+};
+const DAY_MS = 86_400_000;
+
+/**
+ * The official figure as it stood on the video's publish day: the latest observation out by then, and the one
+ * before it. A speaker quotes what was known when they spoke, so an old video isn't checked against today's data.
+ * The Focus survey is fetched for the current year only, so it keeps the latest value.
+ */
+async function factAsOf(indicator: Indicator, day: string): Promise<(OfficialValue & { previous?: Point }) | null> {
+  const def = INDICATOR_DEFS[indicator];
+  const to = new Date(day);
+  const from = new Date(Date.UTC(to.getUTCFullYear() - 2, to.getUTCMonth(), 1));
+  // SIDRA's "last N periods" counts back from today, so a past window needs IBGE's explicit-period API.
+  const raw = indicator === "desemprego" || indicator === "pib_tri" ? await historicalIbge(indicator, from, to) : await def.fetch(from, to);
+  const out = raw
+    .filter((p) => Number.isFinite(p.value) && Date.parse(p.date) + RELEASE_LAG_DAYS[indicator] * DAY_MS <= to.getTime())
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const point = out.at(-1);
+  // A daily series with nothing in the week before the day has a gap: no figure rather than a stale one.
+  if (!point || (def.freq === "daily" && to.getTime() - Date.parse(point.date) > 7 * DAY_MS)) return null;
+  const series = thin(clean(out, def.freq, to), SERIES_POINTS).map((p) => ({ date: p.date, value: p.value }));
+  const { label, unit, source, sourceUrl } = def;
+  return { label, unit, source, sourceUrl, value: point.value, date: point.date, periodLabel: fmtDate(point.date, def.freq), series, asOf: day, previous: def.freq === "daily" ? undefined : out.at(-2) };
+}
+
+async function checkFact(card: Card, published?: string | null): Promise<FactCheck | null> {
   if (card.kind !== "fact" || !card.indicator) return null;
   try {
     const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), FACT_TIMEOUT_MS));
+    // A figure with no period of its own, in a video whose publish day is known: as of that day.
+    if (!card.period && published && card.indicator !== "focus_selic") {
+      const asOf = await Promise.race([factAsOf(card.indicator, published), timeout]);
+      if (!asOf) return { verdict: null, official: null };
+      const { previous, ...official } = asOf;
+      // The figure out just before counts too: the speaker may not have seen the latest release yet.
+      if (compare(card.claimed_value, official.value) === "diferente" && previous && compare(card.claimed_value, previous.value) === "confere") {
+        return { verdict: "confere", official: { ...official, value: previous.value, date: previous.date, periodLabel: fmtDate(previous.date, INDICATOR_DEFS[card.indicator].freq) } };
+      }
+      return { verdict: compare(card.claimed_value, official.value), official };
+    }
     const fact = await Promise.race([resolveFact(card.indicator, card.period), timeout]);
     if (!fact) return { verdict: null, official: null };
     const { label, unit, source, sourceUrl, value, date, periodLabel } = fact;
@@ -240,7 +287,7 @@ async function finish(units: unknown[], input: ChunkInput): Promise<CheckedCard[
     .slice(0, MAX_UNITS)
     .map((u) => toCard(u, all, index, input.context.length, write))
     .filter((c): c is CheckedCardDraft => c !== null);
-  return Promise.all(cards.map(async (card): Promise<CheckedCard> => ({ ...card, check: await checkFact(card) })));
+  return Promise.all(cards.map(async (card): Promise<CheckedCard> => ({ ...card, check: await checkFact(card, input.published) })));
 }
 
 /** Claude declined the chunk. The caller falls back to Workers AI if nothing was saved yet. */
@@ -285,7 +332,7 @@ export class ClaudeCards {
       if (!card) continue;
       this.cards++;
       // The official-data lookup runs beside the stream, so a slow BCB or IBGE answer doesn't hold up the next card.
-      const check = this.checkFacts ? checkFact(card) : Promise.resolve(null);
+      const check = this.checkFacts ? checkFact(card, this.input.published) : Promise.resolve(null);
       this.waiting.set(pos, check.then((c) => ({ ...card, check: c })));
     }
     for (const raw of this.notesParser.push(text)) {

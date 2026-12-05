@@ -1,4 +1,4 @@
-import { clean, compare, fmtDate, INDICATOR_DEFS, type Point } from "../../../shared/indicators";
+import { clean, compare, fmtDate, INDICATOR_DEFS, officialJson, type Point } from "../../../shared/indicators";
 import type { PostCard, PostSource } from "../types";
 
 const MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(" ");
@@ -57,14 +57,12 @@ function explicitPeriod(text: string): PeriodResolution {
 /** IBGE's documented explicit-period range; legacy video fetches intentionally stay unchanged.
  * https://servicodados.ibge.gov.br/api/docs/agregados?versao=3
  */
-async function historicalIbge(indicator: "desemprego" | "pib_tri", from: Date, to: Date): Promise<Point[]> {
+export async function historicalIbge(indicator: "desemprego" | "pib_tri", from: Date, to: Date): Promise<Point[]> {
   const quarterly = indicator === "pib_tri";
   const code = (d: Date) => `${d.getUTCFullYear()}${pad(quarterly ? Math.floor(d.getUTCMonth() / 3) + 1 : d.getUTCMonth() + 1)}`;
   const table = quarterly ? 5932 : 6381;
   const variable = quarterly ? 6564 : 4099;
-  const response = await fetch(`https://servicodados.ibge.gov.br/api/v3/agregados/${table}/periodos/${code(from)}-${code(to)}/variaveis/${variable}?localidades=N1[all]${quarterly ? "&classificacao=11255[90707]" : ""}`, { signal: AbortSignal.timeout(5000) });
-  if (!response.ok) throw new Error("Official series unavailable");
-  const body = await response.json() as { resultados: { series: { serie: Record<string, string> }[] }[] }[];
+  const body = await officialJson(`https://servicodados.ibge.gov.br/api/v3/agregados/${table}/periodos/${code(from)}-${code(to)}/variaveis/${variable}?localidades=N1[all]${quarterly ? "&classificacao=11255[90707]" : ""}`, undefined, 5000) as { resultados: { series: { serie: Record<string, string> }[] }[] }[];
   return Object.entries(body[0].resultados[0].series[0].serie)
     .filter(([key, value]) => /^\d{6}$/.test(key) && /^-?\d+(\.\d+)?$/.test(value))
     .map(([key, value]) => ({ date: `${key.slice(0, 4)}-${pad(quarterly ? (Number(key.slice(4)) - 1) * 3 + 1 : Number(key.slice(4)))}-01`, value: Number(value) }));

@@ -24,13 +24,31 @@ export interface Point {
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const br = (d: Date) => `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${d.getUTCFullYear()}`;
 
-async function getJson(url: string): Promise<unknown> {
-  const r = await fetch(url, { headers: { accept: "application/json" } });
-  if (!r.ok) throw new Error(`${r.status} ${url}`);
-  return r.json();
-}
+const HOUR = 3600;
+/** How long an official response is reused: daily series (Selic, dollar, Focus) 6 hours, the rest 24. */
+const TTL_DAILY = 6 * HOUR;
+const TTL_SLOW = 24 * HOUR;
 
-function sgs(id: number) {
+/**
+ * GET an official JSON source. In a Worker, responses are kept in the data centre's cache (the Cache API) for `ttl`
+ * seconds, so a video with many fact cards, or many viewers, doesn't call BCB or IBGE for each one. Elsewhere (Node
+ * scripts) there is no cache and every call goes out.
+ */
+export async function officialJson(url: string, ttl = TTL_SLOW, timeoutMs?: number): Promise<unknown> {
+  const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
+  const key = new Request(url);
+  const hit = cache ? await cache.match(key).catch(() => undefined) : undefined;
+  if (hit) return hit.json();
+  const r = await fetch(url, { headers: { accept: "application/json" }, ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}) });
+  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  const body = await r.text();
+  const parsed = JSON.parse(body) as unknown;
+  if (cache) await cache.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": `max-age=${ttl}` } })).catch(() => {});
+  return parsed;
+}
+const getJson = officialJson;
+
+function sgs(id: number, ttl = TTL_SLOW) {
   return async (from: Date, to: Date): Promise<Point[]> => {
     // ≤ 10-year windows
     const out: Point[] = [];
@@ -39,6 +57,7 @@ function sgs(id: number) {
       const end = new Date(Math.min(to.getTime(), Date.UTC(start.getUTCFullYear() + 9, 11, 31)));
       const rows = (await getJson(
         `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${id}/dados?formato=json&dataInicial=${br(start)}&dataFinal=${br(end)}`,
+        ttl,
       )) as { data: string; valor: string }[];
       for (const r of rows) {
         const [d, m, y] = r.data.split("/");
@@ -78,19 +97,20 @@ async function focusSelic(): Promise<Point[]> {
   const year = new Date().getUTCFullYear();
   const j = (await getJson(
     `https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$top=60&$filter=Indicador%20eq%20'Selic'%20and%20DataReferencia%20eq%20'${year}'%20and%20baseCalculo%20eq%200&$orderby=Data%20desc&$format=json&$select=Data,Mediana`,
+    TTL_DAILY,
   )) as { value: { Data: string; Mediana: number }[] };
   return j.value.map((r) => ({ date: r.Data, value: r.Mediana })).reverse();
 }
 
 export const INDICATOR_DEFS: Record<Indicator, IndicatorDef> = {
-  selic_meta: { label: "Meta da Selic", unit: "% a.a.", source: "Banco Central (SGS 432)", sourceUrl: "https://www3.bcb.gov.br/sgspub/", freq: "daily", fetch: sgs(432) },
+  selic_meta: { label: "Meta da Selic", unit: "% a.a.", source: "Banco Central (SGS 432)", sourceUrl: "https://www3.bcb.gov.br/sgspub/", freq: "daily", fetch: sgs(432, TTL_DAILY) },
   ipca_12m: { label: "IPCA acumulado em 12 meses", unit: "%", source: "IBGE / BCB (SGS 13522)", sourceUrl: "https://www.ibge.gov.br/explica/inflacao.php", freq: "monthly", fetch: sgs(13522) },
   ipca_mensal: { label: "IPCA no mês", unit: "%", source: "IBGE / BCB (SGS 433)", sourceUrl: "https://www.ibge.gov.br/explica/inflacao.php", freq: "monthly", fetch: sgs(433) },
   desemprego: { label: "Taxa de desocupação (PNAD Contínua)", unit: "%", source: "IBGE (SIDRA 6381)", sourceUrl: "https://sidra.ibge.gov.br/tabela/6381", freq: "monthly", fetch: sidra(6381, 4099) },
   pib_tri: { label: "PIB, variação no trimestre", unit: "%", source: "IBGE (Contas Nacionais, 5932)", sourceUrl: "https://sidra.ibge.gov.br/tabela/5932", freq: "quarterly", fetch: pibTri },
   dbgg_pib: { label: "Dívida bruta do governo geral", unit: "% do PIB", source: "Banco Central (SGS 13762)", sourceUrl: "https://www3.bcb.gov.br/sgspub/", freq: "monthly", fetch: sgs(13762) },
   dlsp_pib: { label: "Dívida líquida do setor público", unit: "% do PIB", source: "Banco Central (SGS 4513)", sourceUrl: "https://www3.bcb.gov.br/sgspub/", freq: "monthly", fetch: sgs(4513) },
-  cambio_usd: { label: "Dólar (PTAX venda)", unit: "R$", source: "Banco Central (SGS 1)", sourceUrl: "https://www3.bcb.gov.br/sgspub/", freq: "daily", fetch: sgs(1) },
+  cambio_usd: { label: "Dólar (PTAX venda)", unit: "R$", source: "Banco Central (SGS 1)", sourceUrl: "https://www3.bcb.gov.br/sgspub/", freq: "daily", fetch: sgs(1, TTL_DAILY) },
   focus_selic: { label: "Selic esperada para o fim do ano (Focus)", unit: "% a.a.", source: "Banco Central (Boletim Focus)", sourceUrl: "https://www.bcb.gov.br/publicacoes/focus", freq: "annual", fetch: () => focusSelic() },
 };
 

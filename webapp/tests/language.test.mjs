@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 const out = await build({ entryPoints: ["tests/language-entry.ts"], bundle: true, write: false, format: "esm", platform: "node" });
-const { cleanTracks, descriptionFromSection, detectFrom, tracksFromPlayerResponse, tracksFromSection } = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
+const { cleanTracks, descriptionFromSection, publishDateFromSection, detectFrom, tracksFromPlayerResponse, tracksFromSection } = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
 
 /** A player response shaped like movie_player.getPlayerResponse() / ytInitialPlayerResponse, trimmed to what matters. */
 const player = ({ audio = [], captions = [], title = "" } = {}) => ({
@@ -73,4 +73,11 @@ test("the watch page's description is read for the topic check: escapes decoded,
   assert.equal(descriptionFromSection(section({ videoDetails: { videoId: "abcDEF12345", shortDescription: description, isCrawlable: true } })), description);
   assert.equal(descriptionFromSection(section({ videoDetails: { videoId: "abcDEF12345", shortDescription: "x".repeat(5000) } })).length, 1500);
   assert.equal(descriptionFromSection(section({ videoDetails: { videoId: "abcDEF12345" } })), "");
+});
+
+test("the watch page's publish date is read from microformat, as a day", () => {
+  const section = (pr) => `var ytInitialPlayerResponse = ${JSON.stringify(pr)};`;
+  assert.equal(publishDateFromSection(section({ videoDetails: { videoId: "abcDEF12345" }, microformat: { playerMicroformatRenderer: { publishDate: "2023-06-05T08:00:12-07:00" } } })), "2023-06-05");
+  assert.equal(publishDateFromSection(section({ videoDetails: { videoId: "abcDEF12345" }, microformat: { playerMicroformatRenderer: { publishDate: "2023-06-05" } } })), "2023-06-05");
+  assert.equal(publishDateFromSection(section({ videoDetails: { videoId: "abcDEF12345" } })), null);
 });

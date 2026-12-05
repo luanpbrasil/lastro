@@ -56,6 +56,15 @@ const CAPTION_CHARS_PER_SECOND = 300;
 const CAPTION_BURST = 12_000;
 
 const today = () => new Date().toISOString().slice(0, 10);
+/** A video's publish date as YouTube gives it (YYYY-MM-DD): a real day, from YouTube's first year to today. */
+const publishDay = (v: unknown): string | null => {
+  const day = typeof v === "string" ? /^\d{4}-\d{2}-\d{2}/.exec(v)?.[0] : undefined;
+  if (!day || !Number.isFinite(Date.parse(day)) || new Date(day).toISOString().slice(0, 10) !== day) return null;
+  return day >= "2005-04-23" && day <= today() ? day : null;
+};
+/** Kept once: the first publish date seen for a video stands. */
+const savePublished = (env: Env, id: string, day: string | null) =>
+  day ? env.DB.prepare("UPDATE videos SET published_at = ? WHERE id = ? AND published_at IS NULL").bind(day, id).run() : Promise.resolve();
 const bucketOf = (s: Segment) => Math.floor(s.s / BUCKET_MS);
 const num = (v: string | undefined, fallback: number) => (v === undefined || v === "" || !Number.isFinite(Number(v)) ? fallback : Number(v));
 const hashIp = async (req: Request) => (await sha256Hex(`lastro-live:${req.headers.get("cf-connecting-ip") ?? "local"}`)).slice(0, 16);
@@ -211,6 +220,8 @@ async function postSession(req: Request, env: Env, videoId: string): Promise<Res
   if (!video) return refuse("video_not_found", 404);
   // The extension sends the description it read from the page; the topic check is the only use, and it isn't stored.
   await settleTopic(env, videoId, video, typeof request?.description === "string" ? cleanSpeech(request.description.slice(0, 5000), 1500) : "");
+  // The extension sends the publish date from the page's player data, so figures are compared as of that day.
+  await savePublished(env, videoId, publishDay(request?.publishedAt));
 
   const now = Date.now();
   const day = today();
@@ -278,7 +289,7 @@ async function postTranscript(req: Request, env: Env, ctx: ExecutionContext, vid
     return res;
   };
 
-  const video = await env.DB.prepare("SELECT title FROM videos WHERE id = ?").bind(videoId).first<{ title: string }>();
+  const video = await env.DB.prepare("SELECT title, published_at FROM videos WHERE id = ?").bind(videoId).first<{ title: string; published_at: string | null }>();
   const source: TextSource = paced.source === "captions" ? "captions" : "speech";
   // The language of the captions, or the one the viewer set for speech recognition, so the model knows what it's reading.
   const lang = typeof body?.lang === "string" && LANG_TAG.test(body.lang) ? body.lang : null;
@@ -329,7 +340,7 @@ async function postTranscript(req: Request, env: Env, ctx: ExecutionContext, vid
 
   // The model can take longer than the 30 s allowed after a response, so hold the response open while it runs.
   // waitUntil only matters if the page goes away meanwhile.
-  const work = runChunk(env, day, videoId, chunkId, { title: video.title, lang, source }, kept, reserved.provider, paced.unlisted !== 1);
+  const work = runChunk(env, day, videoId, chunkId, { title: video.title, lang, source, published: video.published_at }, kept, reserved.provider, paced.unlisted !== 1);
   ctx.waitUntil(work);
   await work;
   return json(reply, 202);
@@ -426,7 +437,7 @@ async function runChunk(
   day: string,
   videoId: string,
   chunkId: number,
-  about: { title: string; lang: string | null; source: TextSource },
+  about: { title: string; lang: string | null; source: TextSource; published: string | null },
   segments: Segment[],
   provider: Provider,
   listable: boolean,
@@ -574,8 +585,9 @@ async function getLanguage(env: Env, videoId: string): Promise<Response> {
     const topic = await settleTopic(env, videoId, video, "");
     return json({ lang: row.lang, source: row.lang_source, topic } satisfies LanguageResponse);
   }
-  const { language, description } = await readWatchPage(videoId, video.title);
+  const { language, description, published } = await readWatchPage(videoId, video.title);
   if (language) await env.DB.prepare("UPDATE videos SET lang = ?, lang_source = ? WHERE id = ?").bind(language.lang, language.source, videoId).run();
+  await savePublished(env, videoId, publishDay(published));
   const topic = await settleTopic(env, videoId, video, description);
   return json({ lang: language?.lang ?? null, source: language?.source ?? null, topic } satisfies LanguageResponse);
 }

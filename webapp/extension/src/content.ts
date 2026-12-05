@@ -126,6 +126,8 @@ class VideoSession {
   private captionsLang = "";
   /** From the page's player data, sent with each session for the Worker's topic check (not stored). */
   private description = "";
+  /** The video's publish date from the page's player data (YYYY-MM-DD), sent with each session; "" if unknown. */
+  private published = "";
   /** False once the topic check said no and the viewer chose "Analyse this video": its cards never list the video. */
   private topical = true;
   private ccRefreshed = false;
@@ -256,10 +258,11 @@ class VideoSession {
     this.restartPolling();
     this.phase = "start";
     this.render();
-    const { title, description } = await videoMeta(this.videoId);
+    const { title, description, published } = await videoMeta(this.videoId);
     if (!current()) return;
     topics ??= new TopicScorer(topicModel as TopicModel);
     this.description = description;
+    this.published = published;
     this.topical = shouldAnalyze(topics.classify(title, description));
     if (!force && !this.topical) {
       this.phase = "offTopic";
@@ -365,7 +368,7 @@ class VideoSession {
   }
 
   private async openSession(source: "captions" | "speech"): Promise<{ session: string } | { error: ErrorCode }> {
-    const r = await api("POST", `/api/videos/${this.videoId}/sessions`, JSON.stringify({ source, description: this.description, ...(this.topical ? {} : { unlisted: true }) }));
+    const r = await api("POST", `/api/videos/${this.videoId}/sessions`, JSON.stringify({ source, description: this.description, ...(this.published ? { publishedAt: this.published } : {}), ...(this.topical ? {} : { unlisted: true }) }));
     if (r.status === 201) return { session: (r.data as SessionResponse).session };
     return { error: (r.data as { error?: ErrorCode } | null)?.error ?? "unavailable" };
   }

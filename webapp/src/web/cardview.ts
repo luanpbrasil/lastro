@@ -129,6 +129,8 @@ function factBlock(card: StoredCard | PostCard): HTMLElement | null {
   const when = fmtDate(official.date, freq);
   line.append(el("span", "big", fmtValue(official.value, official.unit)), el("span", "muted", `${indicatorName(indicator, official.label)}, ${official.periodLabel.startsWith("mais recente") ? t("card.latest", { when }) : when}`));
   body.append(line);
+  // Checked as of the video's publish day, not today: say so, since today's figure may differ.
+  if (official.asOf) body.append(el("p", "muted", t("card.asOf", { date: fmtDate(official.asOf, "daily") })));
   const verdict = card.check?.verdict;
   if (verdict && card.claimed_value !== null) {
     const v = el("div", "factline");
