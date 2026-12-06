@@ -2,7 +2,7 @@
 
 Approved by Luan 2026-11-09 (A1–A9, B1–B38) with four changes, all applied: B22 title fixed, B35 year dropped, a Lara Resende gold case + prompt fix, demo card refreshed, version named p8. See section H.
 
-- Graph: 22 → 36 nodes, 29 → 50 edges (+14 nodes, +21 edges, of which 9 are new `opposes`). Source: [eval/coverage-probe.md](coverage-probe.md), set approved by Luan 2026-11-08.
+- Graph: 22 → 36 nodes, 29 → 50 edges (+14 nodes, +21 edges, of which 9 are new `opposes`). Source: [eval/coverage-probe.md](../../eval/coverage-probe.md), set approved by Luan 2026-11-08.
 - Prompt: p6 → p8 (aliases now sent; three wording changes, sections D and H). Named p8, not p7: git already has a different p7 (7d13280, reverted in 58eeac5).
 - Eval: 618/618 on fresh p8 streams for all 5 gold videos; typecheck clean. Live spend $0.0076 (draft) + $0.0079 (p8).
 

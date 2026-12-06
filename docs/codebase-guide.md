@@ -121,7 +121,7 @@ Provider/model names and pricing in source describe this checkout's configuratio
 
 ## History
 
-Before `webapp/`, Lastro was a root Chrome extension that sent a video's captions to a KV-backed Worker, which streamed cards as NDJSON, plus a judge demo site. That implementation, its prompt (`shared/prompt.ts`, version p9) and its recorded streams were removed before the Hack Brasil submission; git history keeps them. Older eval reports under `eval/` and comments that mention "the first extension" or "the original Worker" refer to it.
+Before `webapp/`, Lastro was a root Chrome extension that sent a video's captions to a KV-backed Worker, which streamed cards as NDJSON, plus a demo site. That implementation, its prompt (`shared/prompt.ts`, version p9) and its recorded streams were removed before the 0.1.0 release; git history keeps them. Older eval reports under `eval/` and comments that mention "the first extension" or "the original Worker" refer to it. Dated reviews and run reports from before 0.1.0 are kept in [`docs/archive/`](archive/).
 
 ## Where changes belong
 

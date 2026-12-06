@@ -118,6 +118,8 @@ pnpm run deploy    # vite build, then wrangler deploy (`run` is needed: `pnpm de
 
 `pnpm preview` builds and serves the production output locally, with the `_headers` security headers that `pnpm dev` leaves out.
 
+`GET /api/version` returns the commit the Worker was built from and when (`{ "commit": "2890e2e", "builtAt": "…" }`), to tell which build is live. The build takes the commit from `git rev-parse --short HEAD`, or from `LASTRO_COMMIT` when set; outside a git checkout it is `dev`.
+
 The app is served at `https://lastro-live.<your-subdomain>.workers.dev`. For a new account, create the database first with `pnpm wrangler d1 create lastro-live` and put its id in `wrangler.toml`.
 
 ## Model
@@ -200,7 +202,7 @@ Then in Chrome: `chrome://extensions` → Developer mode → **Load unpacked** �
 
 **The Worker side.** The Worker accepts writes from the extension's origin as well as its own (`EXTENSION_ORIGINS` in `wrangler.toml`, `chrome-extension://<id>`). The `key` in `extension/manifest.json` (a public key; there's no private key to keep) fixes the unpacked extension's id to `ohhohhbaolbbkfkfmjamaghddfchejkk`. The Chrome Web Store gives an item its own id: after uploading, add `chrome-extension://<store id>` to `EXTENSION_ORIGINS` and redeploy. Like the same-site check, this keeps other websites from using the API through their visitors' browsers; it isn't authentication, so the caps below are what bound use. Captions sessions (`source: "captions"`, migration `0007`) may send ten times faster than speech, with their own cap per video (`MAX_CAPTION_MINUTES_PER_VIDEO`).
 
-**Who can install it.** Publish it as **Private** in the Chrome Web Store with a list of trusted testers (Google accounts), or share the `dist` folder zipped for **Load unpacked**.
+**Who can install it.** Anyone, from the [Chrome Web Store](https://chromewebstore.google.com/detail/lastro/hpgajbjlcffjhhcdmedjpnkkoakpkhfa) (item id `hpgajbjlcffjhhcdmedjpnkkoakpkhfa`, already in `EXTENSION_ORIGINS`). Building from source and loading `dist` unpacked, as above, is the development path; `pnpm ext:zip` builds the package to upload a new version.
 
 **Checking listening.** The offscreen page counts what it hears: on `chrome://extensions`, under Lastro, inspect `offscreen.html` while listening and type `lastroStats` (phrases, words, errors, audio level).
 

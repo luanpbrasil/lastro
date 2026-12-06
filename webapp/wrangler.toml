@@ -5,6 +5,10 @@ compatibility_flags = ["nodejs_compat"]
 
 # Static assets (the page) are built and wired up by Vite: see vite.config.ts.
 
+# Workers Logs: keeps the Worker's logs (console output, errors) in the Cloudflare dashboard, not only in `wrangler tail`.
+[observability]
+enabled = true
+
 # Workers AI. `vite dev` also calls the real service, so local runs use your account's neurons.
 [ai]
 binding = "AI"

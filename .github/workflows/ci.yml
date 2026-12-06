@@ -1,0 +1,67 @@
+# The checks in CONTRIBUTING.md (Verification), on every pull request and on main.
+# No secrets and no deploy: the evals replay recorded model replies ($0) and the tests use local workerd and fixtures.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Typecheck, build, tests and evals
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Installs the pnpm version in package.json's "packageManager" field.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Typecheck shared code and scripts
+        run: pnpm typecheck
+      - name: Typecheck the Worker, web client and extension
+        run: pnpm --filter lastro-live run typecheck
+      - name: Build the app and Worker
+        run: pnpm --filter lastro-live run build
+      - name: Build the extension
+        run: pnpm --filter lastro-live run ext:build
+
+      - name: "Unit tests: notes"
+        run: pnpm --filter lastro-live run test:notes
+      - name: "Unit tests: language detection"
+        run: pnpm --filter lastro-live run test:language
+      - name: "Unit tests: post language"
+        run: pnpm --filter lastro-live run test:post-lang
+      - name: "Unit tests: knowledge-graph text"
+        run: pnpm --filter lastro-live run test:kg-text
+
+      - name: Eval (stance logic, graph rules, transcript parsing)
+        run: pnpm eval
+      - name: Gold eval on recorded model replies
+        run: pnpm eval:web
+
+      # Worker tests before extension tests, as in `test:posts` (see CONTRIBUTING.md).
+      - name: "Post tests: Worker and local D1"
+        run: pnpm --filter lastro-live run test:posts:worker
+      # Playwright launches the runner's preinstalled Google Chrome (channel "chrome", headless); no browser download.
+      - name: "Post tests: extension fixtures in Chrome"
+        run: |
+          google-chrome --version
+          pnpm --filter lastro-live run test:posts:extension
