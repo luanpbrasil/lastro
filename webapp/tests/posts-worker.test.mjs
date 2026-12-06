@@ -13,7 +13,10 @@ const source = {
 const unit = { quote: "Juros altos reduzem o investimento no Brasil.", headline: "Juros e investimento", paraphrase: "A autora afirma que juros altos reduzem o investimento no Brasil.", kind: "theory", nodes: [{ id: "s_keynes", role: "echoes" }], indicator: null, claimed_value: null, period: null };
 const bundle = await build({ entryPoints: ["tests/post-worker-entry.ts"], bundle: true, write: false, format: "esm", platform: "browser" });
 
+// Every request here comes from one connection, so the per-connection post limit and the posts' budget share are lifted
+// unless a test sets them.
 async function harness(model, bindings = {}, official = () => new Response("No fixture", { status: 503 })) {
+  bindings = { IP_DAILY_POST_CAP: "1000", POST_BUDGET_SHARE: "1", ...bindings };
   const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: bundle.outputFiles[0].text, compatibilityDate: "2026-11-01", compatibilityFlags: ["nodejs_compat"], bindings, d1Databases: ["DB"], serviceBindings: { MODEL: model }, outboundService: official }));
   const db = await mf.getD1Database("DB");
   for (const name of (await readdir("migrations")).filter(n => n.endsWith(".sql")).sort()) {
@@ -454,5 +457,38 @@ test("the existing daily provider cap refuses fresh analysis without calling a m
     assert.equal(reply.status, 429);
     assert.deepEqual(await reply.json(), { error: "neurons" });
     assert.equal(calls, 0);
+  } finally { await mf.dispose(); }
+});
+
+test("each connection has a daily limit on new post analyses; saved results stay free", async () => {
+  let calls = 0;
+  const { mf, post } = await harness(() => { calls++; return Response.json({ response: { units: [unit] } }); }, { IP_DAILY_POST_CAP: "1" });
+  try {
+    assert.equal((await post()).status, 200);
+    const other = { ...source, postId: "1234567890123456790", url: "https://x.com/ana/status/1234567890123456790" };
+    const refused = await post(other);
+    assert.equal(refused.status, 429);
+    assert.deepEqual(await refused.json(), { error: "ip_posts" });
+    assert.equal((await post()).status, 200, "a saved result is served without counting");
+    assert.equal(calls, 1);
+  } finally { await mf.dispose(); }
+});
+
+test("posts may use only their share of the daily budget, counted apart from videos", async () => {
+  let calls = 0;
+  const model = () => { calls++; return Response.json({ response: { units: [unit] } }); };
+  const small = await harness(model, { DAILY_NEURON_CAP: "1000", POST_BUDGET_SHARE: "0.1" });
+  try {
+    const reply = await small.post();
+    assert.equal(reply.status, 429);
+    assert.deepEqual(await reply.json(), { error: "neurons" });
+    assert.equal(calls, 0);
+  } finally { await small.mf.dispose(); }
+  const { mf, db, post } = await harness(model, { DAILY_NEURON_CAP: "1000", POST_BUDGET_SHARE: "1" });
+  try {
+    assert.equal((await post()).status, 200);
+    const row = await db.prepare("SELECT neurons, post_neurons FROM usage_daily").first();
+    assert.ok(row.neurons > 0);
+    assert.equal(row.post_neurons, row.neurons, "the post's settled cost is in both totals");
   } finally { await mf.dispose(); }
 });
