@@ -18,6 +18,7 @@
     "test:post-lang": "node --test tests/post-lang.test.mjs",
     "test:kg-text": "node --test tests/kg-text.test.mjs",
     "test:listing": "node --test --test-timeout=20000 tests/listing.test.mjs",
+    "test:fact-dates": "node --test --test-timeout=20000 tests/fact-dates.test.mjs",
     "test:posts": "pnpm run test:posts:worker && pnpm run test:posts:extension",
     "test:posts:worker": "node --test --test-timeout=20000 tests/posts-worker.test.mjs",
     "test:posts:extension": "node --test tests/posts-extension.test.mjs"

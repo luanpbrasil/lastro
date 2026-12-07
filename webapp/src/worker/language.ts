@@ -19,6 +19,9 @@ const DETAILS_MARKER = '"videoDetails"';
 const END_MARKER = '"isCrawlable"';
 /** videoDetails is short; if END_MARKER never shows up, stop this far past its start anyway. */
 const MAX_DETAILS_CHARS = 24_000;
+/** microformat, with the publish date, comes a little after videoDetails; stop this far past it if it never does. */
+const PUBLISH_MARKER = '"publishDate":"';
+const MAX_PUBLISH_CHARS = 250_000;
 const MAX_DESCRIPTION_CHARS = 1500;
 
 /** The JSON array that starts at `from` (an index just past `[`'s key), found by matching brackets outside strings. */
@@ -62,6 +65,7 @@ async function playerSection(videoId: string): Promise<string | null> {
   let text = "";
   let start = -1;
   let details = -1;
+  let detailsDone = false;
   for (;;) {
     const { value, done } = await reader.read();
     if (done) break;
@@ -71,7 +75,11 @@ async function playerSection(videoId: string): Promise<string | null> {
     text += decoder.decode(value, { stream: true });
     if (start < 0) start = text.indexOf(START_MARKER, from);
     if (start >= 0 && details < 0) details = text.indexOf(DETAILS_MARKER, Math.max(start, from));
-    if (details >= 0 && (text.indexOf(END_MARKER, Math.max(details, from)) >= 0 || text.length > details + MAX_DETAILS_CHARS)) break;
+    if (details >= 0 && !detailsDone) detailsDone = text.indexOf(END_MARKER, Math.max(details, from)) >= 0 || text.length > details + MAX_DETAILS_CHARS;
+    if (detailsDone) {
+      const at = text.indexOf(PUBLISH_MARKER, Math.max(details, from));
+      if ((at >= 0 && text.length >= at + PUBLISH_MARKER.length + 10) || text.length > details + MAX_PUBLISH_CHARS) break;
+    }
     if (text.length > MAX_PAGE_CHARS) break;
   }
   void reader.cancel().catch(() => {});
@@ -104,16 +112,23 @@ export function descriptionFromSection(section: string): string {
   }
 }
 
-/** The spoken language and the description, from one read of the watch page. */
-export async function readWatchPage(videoId: string, title: string): Promise<{ language: DetectedLanguage | null; description: string }> {
+/** microformat.playerMicroformatRenderer.publishDate's day (YYYY-MM-DD), or null. */
+export function publishDateFromSection(section: string): string | null {
+  return /"publishDate":"(\d{4}-\d{2}-\d{2})/.exec(section)?.[1] ?? null;
+}
+
+/** The spoken language, the description and the publish date, from one read of the watch page. */
+export async function readWatchPage(videoId: string, title: string): Promise<{ language: DetectedLanguage | null; description: string; published: string | null }> {
   let tracks: PlayerTracks | null = null;
   let description = "";
+  let published: string | null = null;
   try {
     const section = await playerSection(videoId);
     tracks = section ? tracksFromSection(section) : null;
     description = section ? descriptionFromSection(section) : "";
+    published = section ? publishDateFromSection(section) : null;
   } catch (err) {
     console.error("watch page lookup failed", videoId, err instanceof Error ? err.message : String(err));
   }
-  return { language: detectFrom(tracks, title), description };
+  return { language: detectFrom(tracks, title), description, published };
 }

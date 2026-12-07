@@ -14,7 +14,7 @@ Context cards for economic and political claims in YouTube videos and X posts. W
 - **The claim**, attributed to its speaker or writer, with the exact quote. Videos get a card at the moment it is said; the list of every idea in the video jumps the player there.
 - **The idea behind it**: the school of thought, thinker, institution or Brazilian episode it relies on or echoes, from a curated knowledge graph ([`shared/kg.json`](shared/kg.json)).
 - **Who disagrees**, and how that view would answer, with readings for both sides.
-- **Official figures** for numbers about Brazil (Selic, IPCA, unemployment, GDP, debt, the dollar): the value from BCB or IBGE for the same period, and whether the claim **matches** or **differs**. Theories and forecasts get no verdict.
+- **Official figures** for numbers about Brazil (Selic, IPCA, unemployment, GDP, debt, the dollar): the value from BCB or IBGE for the same period (for a video, as published by the day it came out), and whether the claim **matches** or **differs**. Theories and forecasts get no verdict.
 
 Cards are written in the language of the video or post. Lastro's own text never names a party, government or politician; the speaker's quote stays verbatim.
 

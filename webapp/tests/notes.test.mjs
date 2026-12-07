@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 
 const out = await build({ entryPoints: ["tests/notes-entry.ts"], bundle: true, write: false, format: "esm", platform: "node" });
-const { ClaudeCards, factCheckChunk, postWithWorkersAI, withNote, namesPolitics } = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
+const { ClaudeCards, factCheckChunk, postWithWorkersAI, withNote, namesPolitics, writingLanguage } = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
 
 const segments = [
   { s: 0, d: 6000, t: "o governo emite a propria moeda então nunca vai faltar dinheiro para pagar a divida" },
@@ -210,4 +210,32 @@ test("names: a card about a bill (PL 1087) is kept; a card naming the party PL i
   } finally {
     console.log = orig;
   }
+});
+
+// A Portuguese video whose captions came labelled English got some of its cards written in English (video 53Yn1M4706c,
+// 8 of 21 cards). The transcript decides the language; cards written in another are dropped.
+const ptSegments = [
+  { s: 0, d: 8000, t: "o remédio que nós temos para segurar a inflação é o juro alto e isso já não é o mais moderno" },
+  { s: 8000, d: 8000, t: "ele fala para tirar a independência do banco central também e criar um órgão para controlar os juros" },
+  { s: 16000, d: 8000, t: "a taxa de juros do Brasil é mais alta do que a da Ucrânia que é um país em guerra" },
+];
+const ptInput = { title: "Juros no Brasil", lang: "en", source: "captions", context: [], segments: ptSegments, knownIdeas: [] };
+
+test("the transcript's language decides the cards' language, over a wrong caption tag", () => {
+  assert.equal(writingLanguage(ptInput), "pt");
+  assert.equal(writingLanguage({ segments: [{ s: 0, d: 1000, t: "Selic" }], lang: "es-419" }), "es", "too little text: the tag decides");
+  assert.equal(writingLanguage({ segments: [{ s: 0, d: 1000, t: "la banque centrale doit baisser les taux pour soutenir la croissance" }], lang: "fr" }), null);
+});
+
+test("a card written in another language than the video's is dropped, and so is a note in another language", async () => {
+  const cards = [];
+  const cc = new ClaudeCards(ptInput, async (c) => void cards.push(c), false);
+  const pt = unit("o remédio que nós temos para segurar a inflação é o juro alto", { headline: "Juro alto segura a inflação", paraphrase: "O falante afirma que o juro alto é o remédio para segurar a inflação, mas que já não é o mais moderno.", nodes: [{ id: "s_novoconsenso", role: "relies_on" }] });
+  const en = unit("tirar a independência do banco central", { headline: "Central bank autonomy should be reduced", paraphrase: "The speaker reports that a proposal would remove the Central Bank's independence and create a body to control it." });
+  const notes = [{ i: 0, context: "The speaker relies on the idea that the central bank controls inflation through interest rates.", against: null, counterpoint: "" }];
+  cc.push(JSON.stringify({ units: [pt, en], notes }));
+  await cc.end();
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].headline, "Juro alto segura a inflação");
+  assert.equal(cards[0].context, undefined, "an English context on a Portuguese card is left out");
 });

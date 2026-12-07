@@ -60,7 +60,7 @@ import { tracksFromPlayerResponse } from "../../src/language-detect";
   // movie_player.getPlayerResponse() follows in-app navigation; ytInitialPlayerResponse is right only on a first load.
   // Answers only when videoDetails.videoId is the video asked for, so a stale response is never used.
   type VideoDetails = { videoId?: string; title?: string; shortDescription?: string };
-  type PlayerResponse = { videoDetails?: VideoDetails };
+  type PlayerResponse = { videoDetails?: VideoDetails; microformat?: { playerMicroformatRenderer?: { publishDate?: string } } };
   const META_WAIT_MS = 3_000;
   const detailsFor = (id: string): { d: VideoDetails; pr: PlayerResponse; from: string } | null => {
     try {
@@ -84,6 +84,7 @@ import { tracksFromPlayerResponse } from "../../src/language-detect";
         window.postMessage(
           {
             __lastro_meta: true, videoId: id, found: !!hit, from: hit?.from ?? null, title: hit?.d.title ?? "", description: hit?.d.shortDescription ?? "",
+            published: hit?.pr.microformat?.playerMicroformatRenderer?.publishDate ?? "",
             tracks: hit ? tracksFromPlayerResponse(hit.pr) : null,
           },
           location.origin,
