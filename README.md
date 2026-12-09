@@ -81,7 +81,7 @@ pnpm eval                                   # stance logic, graph rules, transcr
 pnpm eval:web                               # gold labels on recorded model replies ($0)
 ```
 
-`webapp/package.json` also has `test:notes`, `test:language`, `test:post-lang`, `test:kg-text` and `test:listing`.
+`webapp/package.json` also has `test:notes`, `test:language`, `test:post-lang`, `test:kg-text`, `test:listing` and `test:fact-dates`.
 
 ## Topic classifier
 

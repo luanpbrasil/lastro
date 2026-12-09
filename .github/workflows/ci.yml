@@ -51,6 +51,10 @@ jobs:
         run: pnpm --filter lastro-live run test:post-lang
       - name: "Unit tests: knowledge-graph text"
         run: pnpm --filter lastro-live run test:kg-text
+      - name: "Worker tests: Recently analysed listing"
+        run: pnpm --filter lastro-live run test:listing
+      - name: "Worker tests: figures as of the publish date"
+        run: pnpm --filter lastro-live run test:fact-dates
 
       - name: Eval (stance logic, graph rules, transcript parsing)
         run: pnpm eval
