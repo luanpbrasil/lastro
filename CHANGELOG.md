@@ -4,13 +4,22 @@ Notable changes to Lastro. The format follows [Keep a Changelog](https://keepach
 
 ## [Unreleased]
 
+Deploying these changes needs database migrations 0010 to 0012 (`pnpm --filter lastro-live run db:remote`).
+
 ### Added
 
+- A daily limit on new X-post analyses per client, and a ceiling on the share of the daily model budget that posts can use. Results already saved are served as before. The extension says when the limit is reached.
+- Video figures with no stated period are compared with the official data published by the day the video came out, and the card names that date.
+- `pnpm stored-cards` prints SQL that applies newer card rules to cards saved before them, for review before it is run.
 - `GET /api/version` returns the commit the app was built from and the build time, to tell which version is live.
-- Continuous integration: every pull request and every push to `main` runs the typechecks, the app and extension builds, the unit and post tests, and the evals on recorded model replies.
+- Continuous integration: every pull request and every push to `main` runs the typechecks, the app and extension builds, the unit, Worker and post tests, and the evals on recorded model replies.
 
 ### Changed
 
+- "Recently analysed" lists only economics and politics videos with at least one card linked to the knowledge graph. An off-topic video can still be analysed ("Listen anyway" in the web app, "Analyse this video" in the extension), but it isn't listed.
+- Cards, contexts and counterpoints are written in the video's language, read from the transcript; text in another language is dropped.
+- BCB and IBGE responses are cached: 6 hours for Selic, the dollar and Focus, 24 hours for the rest.
+- "Ouvir este vídeo" is offered only in desktop Chrome, where live listening works; other browsers show a short note instead.
 - The Worker's logs are kept in the Cloudflare dashboard (Workers observability).
 - The README links the extension's Chrome Web Store listing; building it from source is the development path.
 - Dated review and run reports from before 0.1.0 moved to `docs/archive/`.
@@ -18,6 +27,7 @@ Notable changes to Lastro. The format follows [Keep a Changelog](https://keepach
 ### Fixed
 
 - `pnpm eval:web` replays the recorded runs on a fresh clone, without the transcripts that are kept only locally.
+- The Worker and extension post tests time out per test, not per file, so the full suites run in CI.
 
 ## [0.1.0] - 2026-11-30
 

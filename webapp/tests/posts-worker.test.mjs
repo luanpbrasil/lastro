@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { test as nodeTest, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { build } from "esbuild";
@@ -13,11 +13,20 @@ const source = {
 const unit = { quote: "Juros altos reduzem o investimento no Brasil.", headline: "Juros e investimento", paraphrase: "A autora afirma que juros altos reduzem o investimento no Brasil.", kind: "theory", nodes: [{ id: "s_keynes", role: "echoes" }], indicator: null, claimed_value: null, period: null };
 const bundle = await build({ entryPoints: ["tests/post-worker-entry.ts"], bundle: true, write: false, format: "esm", platform: "browser" });
 
+// 20 s for each test. `node --test-timeout` would also cap the whole file in CI (Node 22), as in posts-extension.
+const test = (name, fn) => nodeTest(name, { timeout: 20_000 }, fn);
+// Every test disposes its Miniflare; this disposes any a timed-out or failed test left running.
+const running = new Set();
+after(() => Promise.all([...running].map(mf => mf.dispose().catch(() => {}))));
+
 // Every request here comes from one connection, so the per-connection post limit and the posts' budget share are lifted
 // unless a test sets them.
 async function harness(model, bindings = {}, official = () => new Response("No fixture", { status: 503 })) {
   bindings = { IP_DAILY_POST_CAP: "1000", POST_BUDGET_SHARE: "1", ...bindings };
   const mf = new Miniflare(convertV4MiniflareOptions({ modules: true, script: bundle.outputFiles[0].text, compatibilityDate: "2026-11-01", compatibilityFlags: ["nodejs_compat"], bindings, d1Databases: ["DB"], serviceBindings: { MODEL: model }, outboundService: official }));
+  running.add(mf);
+  const dispose = mf.dispose.bind(mf);
+  mf.dispose = () => { running.delete(mf); return dispose(); };
   const db = await mf.getD1Database("DB");
   for (const name of (await readdir("migrations")).filter(n => n.endsWith(".sql")).sort()) {
     const sql = await readFile(`migrations/${name}`, "utf8");

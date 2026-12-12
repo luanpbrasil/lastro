@@ -44,6 +44,7 @@ scripts and dependencies are defined by the package manifests.
 | App bundle | `pnpm --filter lastro-live run build` |
 | Extension bundle | `pnpm --filter lastro-live run ext:build` |
 | X request/storage and browser behavior | `pnpm --filter lastro-live run test:posts` |
+| "Recently analysed" listing, video figures and the official-data cache | `pnpm --filter lastro-live run test:listing` and `test:fact-dates` |
 | Local D1 schema | `pnpm --filter lastro-live run db:local` |
 | Shared domain behavior | `pnpm run typecheck`, `pnpm run eval`, app typecheck/builds, and the `webapp` tests that cover it |
 | Model extraction or gold labels | `pnpm run eval:web` (replays `fixtures/web-streams/` at $0; `-- --live` calls Claude) |
